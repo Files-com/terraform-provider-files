@@ -456,6 +456,7 @@ resource "files_automation" "example_automation" {
 
 ### Read-Only
 
+- `application_actions` (Dynamic) Normalized application action metadata keyed by pinned action fingerprint.
 - `converted_automation_id` (Number) ID of this v1 Automation's converted v2 copy, when present.
 - `deleted` (Boolean) Indicates if the automation has been deleted.
 - `human_readable_schedule` (String) If trigger is `custom_schedule` or `daily` with times, Human readable schedule description for when the automation should be run.
@@ -499,6 +500,7 @@ Optional:
 - `add_user_to_group` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--add_user_to_group))
 - `agent_compute` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--agent_compute))
 - `aggregate` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--aggregate))
+- `application_action` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--application_action))
 - `as2_send` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--as2_send))
 - `copy_file` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--copy_file))
 - `create_folder` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--create_folder))
@@ -634,6 +636,53 @@ Optional:
 
 <a id="nestedatt--definition--nodes--aggregate--config--on_error"></a>
 ### Nested Schema for `definition.nodes.aggregate.config.on_error`
+
+Required:
+
+- `action` (String)
+- `error` (String) A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+
+
+
+
+<a id="nestedatt--definition--nodes--application_action"></a>
+### Nested Schema for `definition.nodes.application_action`
+
+Required:
+
+- `config` (Attributes) Configuration fields for this node type. (see [below for nested schema](#nestedatt--definition--nodes--application_action--config))
+- `id` (String) Unique node ID within the graph.
+
+Optional:
+
+- `return` (Boolean) Whether this node's output is included in the Automation result.
+
+<a id="nestedatt--definition--nodes--application_action--config"></a>
+### Nested Schema for `definition.nodes.application_action.config`
+
+Required:
+
+- `action_key` (String)
+- `application_key` (String)
+- `connection_id` (Number)
+- `fingerprint` (String)
+- `mappings` (Attributes Map) Mappings keyed by field key from the application actions list. (see [below for nested schema](#nestedatt--definition--nodes--application_action--config--mappings))
+
+Optional:
+
+- `on_error` (Attributes List) Error handlers. Each item selects an error pattern and whether to continue or propagate it. (see [below for nested schema](#nestedatt--definition--nodes--application_action--config--on_error))
+
+<a id="nestedatt--definition--nodes--application_action--config--mappings"></a>
+### Nested Schema for `definition.nodes.application_action.config.mappings`
+
+Optional:
+
+- `expression` (String) A bare Files TransformScript expression, no braces.
+- `literal` (String) Any JSON value, written with jsonencode().
+
+
+<a id="nestedatt--definition--nodes--application_action--config--on_error"></a>
+### Nested Schema for `definition.nodes.application_action.config.on_error`
 
 Required:
 

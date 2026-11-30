@@ -340,6 +340,7 @@ data "files_automation" "example_automation" {
 
 - `always_overwrite_size_matching_files` (Boolean) Ordinarily, files with identical size in the source and destination will be skipped from copy operations to prevent wasted transfer.  If this flag is `true` we will overwrite the destination file always.  Note that this may cause large amounts of wasted transfer usage.  This setting has no effect unless `overwrite_files` is also set to `true`.
 - `always_serialize_jobs` (Boolean) Ordinarily, we will allow automation runs to run in parallel for non-scheduled automations. If this flag is `true` we will force automation runs to be serialized (run one at a time, one after another). This can resolve some issues with race conditions on remote systems at the cost of some performance.
+- `application_actions` (Dynamic) Normalized application action metadata keyed by pinned action fingerprint.
 - `automation` (String) Automation type
 - `converted_automation_id` (Number) ID of this v1 Automation's converted v2 copy, when present.
 - `definition` (Attributes) Automation v2 graph definition. (see [below for nested schema](#nestedatt--definition))
@@ -417,6 +418,7 @@ Read-Only:
 - `add_user_to_group` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--add_user_to_group))
 - `agent_compute` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--agent_compute))
 - `aggregate` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--aggregate))
+- `application_action` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--application_action))
 - `as2_send` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--as2_send))
 - `copy_file` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--copy_file))
 - `create_folder` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--create_folder))
@@ -540,6 +542,47 @@ Read-Only:
 
 <a id="nestedatt--definition--nodes--aggregate--config--on_error"></a>
 ### Nested Schema for `definition.nodes.aggregate.config.on_error`
+
+Read-Only:
+
+- `action` (String)
+- `error` (String) A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+
+
+
+
+<a id="nestedatt--definition--nodes--application_action"></a>
+### Nested Schema for `definition.nodes.application_action`
+
+Read-Only:
+
+- `config` (Attributes) Configuration fields for this node type. (see [below for nested schema](#nestedatt--definition--nodes--application_action--config))
+- `id` (String) Unique node ID within the graph.
+- `return` (Boolean) Whether this node's output is included in the Automation result.
+
+<a id="nestedatt--definition--nodes--application_action--config"></a>
+### Nested Schema for `definition.nodes.application_action.config`
+
+Read-Only:
+
+- `action_key` (String)
+- `application_key` (String)
+- `connection_id` (Number)
+- `fingerprint` (String)
+- `mappings` (Attributes Map) Mappings keyed by field key from the application actions list. (see [below for nested schema](#nestedatt--definition--nodes--application_action--config--mappings))
+- `on_error` (Attributes List) Error handlers. Each item selects an error pattern and whether to continue or propagate it. (see [below for nested schema](#nestedatt--definition--nodes--application_action--config--on_error))
+
+<a id="nestedatt--definition--nodes--application_action--config--mappings"></a>
+### Nested Schema for `definition.nodes.application_action.config.mappings`
+
+Read-Only:
+
+- `expression` (String) A bare Files TransformScript expression, no braces.
+- `literal` (String) Any JSON value, written with jsonencode().
+
+
+<a id="nestedatt--definition--nodes--application_action--config--on_error"></a>
+### Nested Schema for `definition.nodes.application_action.config.on_error`
 
 Read-Only:
 

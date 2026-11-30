@@ -33,6 +33,7 @@ data "files_automation_run" "example_automation_run" {
 
 ### Read-Only
 
+- `application_actions` (Dynamic) Normalized application action metadata keyed by pinned action fingerprint.
 - `automation_id` (Number) ID of the associated Automation.
 - `automation_version_id` (Number) ID of the immutable Automation version pinned by this run.
 - `cancel_requested_at` (String) Date/time at which cancellation was requested.

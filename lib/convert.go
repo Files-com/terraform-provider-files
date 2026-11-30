@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -20,6 +21,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
+
+// JSONTextType holds a value of any JSON type as its JSON text, such as "42" or "{\"a\":1}". Text that differs only in
+// whitespace or key order is the same value.
+var JSONTextType = jsontypes.NormalizedType{}
 
 type JSONSchemaVariant struct {
 	Name           string
@@ -168,6 +173,11 @@ func attributeToInterface(ctx context.Context, path path.Path, source attr.Value
 	ctx = setAttributePath(ctx, path)
 
 	switch actualValue := source.(type) {
+	case jsontypes.Normalized:
+		tflog.Info(ctx, "Converting JSON text to its value")
+		if !actualValue.IsNull() && !actualValue.IsUnknown() && json.Unmarshal([]byte(actualValue.ValueString()), &dest) != nil {
+			diags.AddAttributeError(path, "Invalid JSON value", "Expected JSON text, such as the result of jsonencode().")
+		}
 	case types.Bool:
 		tflog.Info(ctx, "Converting BoolValue to bool")
 		dest = actualValue.ValueBool()
@@ -646,7 +656,8 @@ func schemaValue(ctx context.Context, path path.Path, source any, target attr.Ty
 		values := make(map[string]attr.Value, len(targetType.AttrTypes))
 		var diags diag.Diagnostics
 		for name, attributeType := range targetType.AttrTypes {
-			value, valueDiags := schemaValue(ctx, path.AtName(name), sourceMap[name], attributeType)
+			item, present := sourceMap[name]
+			value, valueDiags := schemaElementValue(ctx, path.AtName(name), item, present, attributeType)
 			diags.Append(valueDiags...)
 			values[name] = value
 		}
@@ -670,7 +681,7 @@ func schemaValue(ctx context.Context, path path.Path, source any, target attr.Ty
 		values := make([]attr.Value, 0, len(sourceList))
 		var diags diag.Diagnostics
 		for index, item := range sourceList {
-			value, valueDiags := schemaValue(ctx, path.AtListIndex(index), item, targetType.ElemType)
+			value, valueDiags := schemaElementValue(ctx, path.AtListIndex(index), item, true, targetType.ElemType)
 			diags.Append(valueDiags...)
 			values = append(values, value)
 		}
@@ -687,7 +698,7 @@ func schemaValue(ctx context.Context, path path.Path, source any, target attr.Ty
 		values := make(map[string]attr.Value, len(sourceMap))
 		var diags diag.Diagnostics
 		for name, item := range sourceMap {
-			value, valueDiags := schemaValue(ctx, path.AtMapKey(name), item, targetType.ElemType)
+			value, valueDiags := schemaElementValue(ctx, path.AtMapKey(name), item, true, targetType.ElemType)
 			diags.Append(valueDiags...)
 			values[name] = value
 		}
@@ -696,6 +707,12 @@ func schemaValue(ctx context.Context, path path.Path, source any, target attr.Ty
 		}
 		value, valueDiags := types.MapValue(targetType.ElemType, values)
 		return value, valueDiags
+	case jsontypes.NormalizedType:
+		text, err := json.Marshal(source)
+		if err != nil {
+			return schemaConversionError(path, target, source)
+		}
+		return jsontypes.NewNormalizedValue(string(text)), nil
 	case basetypes.StringType:
 		value, ok := source.(string)
 		if !ok {
@@ -749,8 +766,19 @@ func schemaValue(ctx context.Context, path path.Path, source any, target attr.Ty
 	}
 }
 
+// schemaElementValue converts a value that an API object, list or map holds. A JSON null held for JSON text is the text
+// "null", and only an absent value is Terraform null.
+func schemaElementValue(ctx context.Context, path path.Path, source any, present bool, target attr.Type) (attr.Value, diag.Diagnostics) {
+	if _, isJSONText := target.(jsontypes.NormalizedType); isJSONText && present && source == nil {
+		return jsontypes.NewNormalizedValue("null"), nil
+	}
+	return schemaValue(ctx, path, source, target)
+}
+
 func nullSchemaValue(target attr.Type) attr.Value {
 	switch targetType := target.(type) {
+	case jsontypes.NormalizedType:
+		return jsontypes.NewNormalizedNull()
 	case basetypes.ObjectType:
 		return types.ObjectNull(targetType.AttrTypes)
 	case basetypes.ListType:

@@ -30,7 +30,7 @@ data "files_custom_domain" "example_custom_domain" {
 - `available_to_all_workspaces` (Boolean) Allow all workspaces to use this default-workspace Custom Domain.
 - `brick_managed` (Boolean) Is this domain's SSL certificate automatically managed and renewed by Files.com?
 - `created_at` (String) When this Custom Domain was created.
-- `destination` (String) Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+- `destination` (String) Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
 - `dns_status` (String) Current DNS verification status.
 - `domain` (String) Customer-owned domain name.
 - `folder_behavior_id` (Number) Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.

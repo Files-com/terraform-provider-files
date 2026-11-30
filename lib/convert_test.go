@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -182,28 +183,50 @@ func TestSchemaInt64StringConversion(t *testing.T) {
 
 func TestSchemaObjectRoundTrip(t *testing.T) {
 	stepTypes := map[string]attr.Type{"path": types.StringType, "delay": types.Int64Type}
+	mappingTypes := map[string]attr.Type{"literal": JSONTextType, "expression": types.StringType}
 	definitionTypes := map[string]attr.Type{
 		"version":  types.Int64Type,
 		"labels":   types.MapType{ElemType: types.StringType},
 		"steps":    types.ListType{ElemType: types.ObjectType{AttrTypes: stepTypes}},
+		"mappings": types.MapType{ElemType: types.ObjectType{AttrTypes: mappingTypes}},
 		"optional": types.StringType,
 	}
 	source := map[string]interface{}{
-		"version":  1,
-		"labels":   map[string]interface{}{"team": "operations"},
-		"steps":    []interface{}{map[string]interface{}{"path": "incoming/", "delay": 30}},
+		"version": 1,
+		"labels":  map[string]interface{}{"team": "operations"},
+		"steps":   []interface{}{map[string]interface{}{"path": "incoming/", "delay": 30}},
+		"mappings": map[string]interface{}{
+			"count":   map[string]interface{}{"literal": 42},
+			"filter":  map[string]interface{}{"literal": map[string]interface{}{"status": "open"}},
+			"note":    map[string]interface{}{"literal": nil},
+			"subject": map[string]interface{}{"expression": "file.name"},
+		},
 		"optional": nil,
 	}
 
 	value, diags := ToObject(context.Background(), path.Root("definition"), source, types.ObjectNull(definitionTypes))
 	assert.False(t, diags.HasError())
-	// A typed object cannot tell a field set to null from an omitted field, so the API value leaves both out.
+	// JSON text holds each literal, a JSON null included. Only the absent literal is Terraform null.
+	mappings := value.Attributes()["mappings"].(types.Map).Elements()
+	literal := func(name string) attr.Value { return mappings[name].(types.Object).Attributes()["literal"] }
+	assert.Equal(t, jsontypes.NewNormalizedValue("42"), literal("count"))
+	assert.Equal(t, jsontypes.NewNormalizedValue(`{"status":"open"}`), literal("filter"))
+	assert.Equal(t, jsontypes.NewNormalizedValue("null"), literal("note"))
+	assert.Equal(t, jsontypes.NewNormalizedNull(), literal("subject"))
+	// A typed object cannot tell a field set to null from an omitted field, so the API value leaves both out. JSON text
+	// keeps the JSON null it holds.
 	result, diags := SchemaAttributeToInterface(context.Background(), path.Root("definition"), value)
 	assert.False(t, diags.HasError())
 	assert.Equal(t, map[string]interface{}{
 		"version": int64(1),
 		"labels":  map[string]interface{}{"team": "operations"},
 		"steps":   []interface{}{map[string]interface{}{"path": "incoming/", "delay": int64(30)}},
+		"mappings": map[string]interface{}{
+			"count":   map[string]interface{}{"literal": float64(42)},
+			"filter":  map[string]interface{}{"literal": map[string]interface{}{"status": "open"}},
+			"note":    map[string]interface{}{"literal": nil},
+			"subject": map[string]interface{}{"expression": "file.name"},
+		},
 	}, result)
 
 	// A Dynamic value keeps the null in the API value.

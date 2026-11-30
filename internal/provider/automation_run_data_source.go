@@ -51,6 +51,7 @@ type automationRunDataSourceModel struct {
 	SuccessfulOperations types.Int64   `tfsdk:"successful_operations"`
 	FailedOperations     types.Int64   `tfsdk:"failed_operations"`
 	Definition           types.Dynamic `tfsdk:"definition"`
+	ApplicationActions   types.Dynamic `tfsdk:"application_actions"`
 	NodeStates           types.Dynamic `tfsdk:"node_states"`
 	ExecutionNodes       types.Dynamic `tfsdk:"execution_nodes"`
 	JournalUrl           types.String  `tfsdk:"journal_url"`
@@ -168,6 +169,10 @@ func (r *automationRunDataSource) Schema(_ context.Context, _ datasource.SchemaR
 				Description: "Automation definition snapshot pinned by this run. For performance reasons, this is not provided when listing Automation runs.",
 				Computed:    true,
 			},
+			"application_actions": schema.DynamicAttribute{
+				Description: "Normalized application action metadata keyed by pinned action fingerprint.",
+				Computed:    true,
+			},
 			"node_states": schema.DynamicAttribute{
 				Description: "Status and execution stage for each node in this run. For performance reasons, this is not provided when listing Automation runs.",
 				Computed:    true,
@@ -267,6 +272,8 @@ func (r *automationRunDataSource) populateDataSourceModel(ctx context.Context, a
 	state.SuccessfulOperations = types.Int64Value(automationRun.SuccessfulOperations)
 	state.FailedOperations = types.Int64Value(automationRun.FailedOperations)
 	state.Definition, propDiags = lib.ToDynamic(ctx, path.Root("definition"), automationRun.Definition, state.Definition.UnderlyingValue())
+	diags.Append(propDiags...)
+	state.ApplicationActions, propDiags = lib.ToDynamic(ctx, path.Root("application_actions"), automationRun.ApplicationActions, state.ApplicationActions.UnderlyingValue())
 	diags.Append(propDiags...)
 	state.NodeStates, propDiags = lib.ToDynamic(ctx, path.Root("node_states"), automationRun.NodeStates, state.NodeStates.UnderlyingValue())
 	diags.Append(propDiags...)
