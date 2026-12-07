@@ -368,7 +368,7 @@ func (r *bundleResource) resourceSchema() schema.Schema {
 				WriteOnly:   true,
 			},
 			"finalize_snapshot": schema.BoolAttribute{
-				Description: "If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.",
+				Description: "Has no effect. A Share Link's snapshot is always finalized when the link is created.",
 				Optional:    true,
 				WriteOnly:   true,
 			},
