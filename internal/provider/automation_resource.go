@@ -2024,10 +2024,10 @@ func (r *automationResource) resourceSchema() schema.Schema {
 									},
 									"config": schema.SingleNestedAttribute{
 										Description: "Configuration fields for this node type.",
-										Required:    true,
+										Optional:    true,
 										Attributes: map[string]schema.Attribute{
 											"gpg_key_id": schema.Int64Attribute{
-												Required:   true,
+												Optional:   true,
 												Validators: []validator.Int64{int64validator.AtLeast(1)},
 											},
 											"destination": schema.StringAttribute{
