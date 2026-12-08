@@ -130,7 +130,7 @@ func (r *apiKeyResource) resourceSchema() schema.Schema {
 				Computed:    true,
 				Optional:    true,
 				Validators: []validator.String{
-					stringvalidator.OneOf("none", "full", "desktop_app", "sync_app", "office_integration", "mobile_app", "files_only"),
+					stringvalidator.OneOf("full", "desktop_app", "office_integration", "mobile_app", "files_only"),
 				},
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
