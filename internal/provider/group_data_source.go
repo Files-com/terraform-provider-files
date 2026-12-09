@@ -76,7 +76,7 @@ func (r *groupDataSource) Metadata(_ context.Context, req datasource.MetadataReq
 
 func (r *groupDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "A Group is a powerful tool for permissions and user management on Files.com.  Users can belong to multiple groups.\n\nAll permissions can be managed via Groups, and Groups can also be synced to your identity platform via LDAP or SCIM.\n\nFiles.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.",
+		Description: "A Group is a powerful tool for permissions and user management on Files.com.  Users can belong to multiple groups.\n\nAll permissions can be managed via Groups, and Groups can also be synced to your identity platform via LDAP or SCIM.\n\nFiles.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.\n\nGroup Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.Int64Attribute{
 				Description: "Group ID. Provide `id` or `name`.",
@@ -93,7 +93,7 @@ func (r *groupDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, 
 				Computed:    true,
 			},
 			"admin_ids": schema.StringAttribute{
-				Description: "Comma-delimited list of user IDs who are group administrators (separated by commas)",
+				Description: "Comma-delimited list of Group Admin user IDs. These users are also group members and are included in `user_ids`.",
 				Computed:    true,
 			},
 			"notes": schema.StringAttribute{
@@ -101,7 +101,7 @@ func (r *groupDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, 
 				Computed:    true,
 			},
 			"user_ids": schema.StringAttribute{
-				Description: "Comma-delimited list of user IDs who belong to this group (separated by commas)",
+				Description: "Comma-delimited list of user IDs who belong to this group, including all Group Admins.",
 				Computed:    true,
 			},
 			"usernames": schema.StringAttribute{

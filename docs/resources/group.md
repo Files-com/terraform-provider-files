@@ -6,6 +6,7 @@ description: |-
   A Group is a powerful tool for permissions and user management on Files.com.  Users can belong to multiple groups.
   All permissions can be managed via Groups, and Groups can also be synced to your identity platform via LDAP or SCIM.
   Files.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.
+  Group Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.
 ---
 
 # files_group (Resource)
@@ -15,6 +16,8 @@ A Group is a powerful tool for permissions and user management on Files.com.  Us
 All permissions can be managed via Groups, and Groups can also be synced to your identity platform via LDAP or SCIM.
 
 Files.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.
+
+Group Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.
 
 ## Example Usage
 
@@ -46,7 +49,7 @@ resource "files_group" "example_group" {
 
 ### Optional
 
-- `admin_ids` (String) Comma-delimited list of user IDs who are group administrators (separated by commas)
+- `admin_ids` (String) Comma-delimited list of Group Admin user IDs. These users are also group members and are included in `user_ids`.
 - `ai_assistant_personality_id` (Number) AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
 - `allowed_ips` (String) A list of allowed IPs if applicable.  Newline delimited
 - `dav_permission` (Boolean) If true, users in this group can use WebDAV to login.  This will override a false value of `dav_permission` on the user level.
@@ -58,7 +61,7 @@ resource "files_group" "example_group" {
 - `restapi_permission` (Boolean) If true, users in this group can use the REST API to login.  This will override a false value of `restapi_permission` on the user level.
 - `s3_compatible_endpoint_permission` (Boolean) If true, users in this group can access the S3-compatible endpoint. This will override a false value of `s3_compatible_endpoint_permission` on the user level. Defaults to false.
 - `sftp_permission` (Boolean) If true, users in this group can use SFTP to login.  This will override a false value of `sftp_permission` on the user level.
-- `user_ids` (String) Comma-delimited list of user IDs who belong to this group (separated by commas)
+- `user_ids` (String) Comma-delimited list of user IDs who belong to this group, including all Group Admins.
 - `workspace_id` (Number) Workspace ID
 
 ### Read-Only
