@@ -171,7 +171,8 @@ func (r *partnerChannelDataSource) Read(ctx context.Context, req datasource.Read
 	paramsPartnerChannelFind := files_sdk.PartnerChannelFindParams{}
 	paramsPartnerChannelFind.Id = data.Id.ValueInt64()
 
-	partnerChannel, err := r.client.Find(paramsPartnerChannelFind, files_sdk.WithContext(ctx))
+	var responseBody []byte
+	partnerChannel, err := r.client.Find(paramsPartnerChannelFind, files_sdk.WithContext(ctx), lib.CaptureResponseBody(&responseBody))
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Error Reading Files PartnerChannel",
@@ -180,7 +181,7 @@ func (r *partnerChannelDataSource) Read(ctx context.Context, req datasource.Read
 		return
 	}
 
-	diags = r.populateDataSourceModel(ctx, partnerChannel, &data)
+	diags = r.populateDataSourceModel(ctx, partnerChannel, &data, responseBody)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -190,7 +191,7 @@ func (r *partnerChannelDataSource) Read(ctx context.Context, req datasource.Read
 	resp.Diagnostics.Append(diags...)
 }
 
-func (r *partnerChannelDataSource) populateDataSourceModel(ctx context.Context, partnerChannel files_sdk.PartnerChannel, state *partnerChannelDataSourceModel) (diags diag.Diagnostics) {
+func (r *partnerChannelDataSource) populateDataSourceModel(ctx context.Context, partnerChannel files_sdk.PartnerChannel, state *partnerChannelDataSourceModel, responseBody []byte) (diags diag.Diagnostics) {
 	var propDiags diag.Diagnostics
 
 	state.Id = types.Int64Value(partnerChannel.Id)
@@ -208,7 +209,9 @@ func (r *partnerChannelDataSource) populateDataSourceModel(ctx context.Context, 
 	diags.Append(propDiags...)
 	state.FromPartnerManagedFolderPaths, propDiags = types.ListValueFrom(ctx, types.StringType, partnerChannel.FromPartnerManagedFolderPaths)
 	diags.Append(propDiags...)
-	state.FromPartnerUploadForms, propDiags = lib.ToDynamic(ctx, path.Root("from_partner_upload_forms"), partnerChannel.FromPartnerUploadForms, state.FromPartnerUploadForms.UnderlyingValue())
+	fromPartnerUploadFormsResponse, fromPartnerUploadFormsResponseDiags := lib.ResponseProperty(path.Root("from_partner_upload_forms"), responseBody, "from_partner_upload_forms")
+	diags.Append(fromPartnerUploadFormsResponseDiags...)
+	state.FromPartnerUploadForms, propDiags = lib.ToDynamic(ctx, path.Root("from_partner_upload_forms"), fromPartnerUploadFormsResponse, state.FromPartnerUploadForms.UnderlyingValue())
 	diags.Append(propDiags...)
 	state.EffectiveToPartnerFolderName = types.StringValue(partnerChannel.EffectiveToPartnerFolderName)
 	state.EffectiveFromPartnerFolderName = types.StringValue(partnerChannel.EffectiveFromPartnerFolderName)

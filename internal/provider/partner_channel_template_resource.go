@@ -242,7 +242,8 @@ func (r *partnerChannelTemplateResource) Create(ctx context.Context, req resourc
 		return
 	}
 
-	partnerChannelTemplate, err := r.client.Create(paramsPartnerChannelTemplateCreate, files_sdk.WithContext(ctx))
+	var responseBody []byte
+	partnerChannelTemplate, err := r.client.Create(paramsPartnerChannelTemplateCreate, files_sdk.WithContext(ctx), lib.CaptureResponseBody(&responseBody))
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Error Creating Files PartnerChannelTemplate",
@@ -251,7 +252,7 @@ func (r *partnerChannelTemplateResource) Create(ctx context.Context, req resourc
 		return
 	}
 
-	diags = r.populateResourceModel(ctx, partnerChannelTemplate, &plan)
+	diags = r.populateResourceModel(ctx, partnerChannelTemplate, &plan, responseBody)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -272,7 +273,8 @@ func (r *partnerChannelTemplateResource) Read(ctx context.Context, req resource.
 	paramsPartnerChannelTemplateFind := files_sdk.PartnerChannelTemplateFindParams{}
 	paramsPartnerChannelTemplateFind.Id = state.Id.ValueInt64()
 
-	partnerChannelTemplate, err := r.client.Find(paramsPartnerChannelTemplateFind, files_sdk.WithContext(ctx))
+	var responseBody []byte
+	partnerChannelTemplate, err := r.client.Find(paramsPartnerChannelTemplateFind, files_sdk.WithContext(ctx), lib.CaptureResponseBody(&responseBody))
 	if err != nil {
 		if files_sdk.IsNotExist(err) {
 			resp.State.RemoveResource(ctx)
@@ -286,7 +288,7 @@ func (r *partnerChannelTemplateResource) Read(ctx context.Context, req resource.
 		return
 	}
 
-	diags = r.populateResourceModel(ctx, partnerChannelTemplate, &state)
+	diags = r.populateResourceModel(ctx, partnerChannelTemplate, &state, responseBody)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -360,7 +362,8 @@ func (r *partnerChannelTemplateResource) Update(ctx context.Context, req resourc
 		return
 	}
 
-	partnerChannelTemplate, err := r.client.UpdateWithMap(paramsPartnerChannelTemplateUpdate, files_sdk.WithContext(ctx))
+	var responseBody []byte
+	partnerChannelTemplate, err := r.client.UpdateWithMap(paramsPartnerChannelTemplateUpdate, files_sdk.WithContext(ctx), lib.CaptureResponseBody(&responseBody))
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Error Updating Files PartnerChannelTemplate",
@@ -369,7 +372,7 @@ func (r *partnerChannelTemplateResource) Update(ctx context.Context, req resourc
 		return
 	}
 
-	diags = r.populateResourceModel(ctx, partnerChannelTemplate, &plan)
+	diags = r.populateResourceModel(ctx, partnerChannelTemplate, &plan, responseBody)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -422,7 +425,7 @@ func (r *partnerChannelTemplateResource) ImportState(ctx context.Context, req re
 
 }
 
-func (r *partnerChannelTemplateResource) populateResourceModel(ctx context.Context, partnerChannelTemplate files_sdk.PartnerChannelTemplate, state *partnerChannelTemplateResourceModel) (diags diag.Diagnostics) {
+func (r *partnerChannelTemplateResource) populateResourceModel(ctx context.Context, partnerChannelTemplate files_sdk.PartnerChannelTemplate, state *partnerChannelTemplateResourceModel, responseBody []byte) (diags diag.Diagnostics) {
 	var propDiags diag.Diagnostics
 
 	state.Id = types.Int64Value(partnerChannelTemplate.Id)
@@ -439,7 +442,9 @@ func (r *partnerChannelTemplateResource) populateResourceModel(ctx context.Conte
 	diags.Append(propDiags...)
 	state.FromPartnerManagedFolderPaths, propDiags = types.ListValueFrom(ctx, types.StringType, partnerChannelTemplate.FromPartnerManagedFolderPaths)
 	diags.Append(propDiags...)
-	state.FromPartnerUploadForms, propDiags = lib.ToDynamic(ctx, path.Root("from_partner_upload_forms"), partnerChannelTemplate.FromPartnerUploadForms, state.FromPartnerUploadForms.UnderlyingValue())
+	fromPartnerUploadFormsResponse, fromPartnerUploadFormsResponseDiags := lib.ResponseProperty(path.Root("from_partner_upload_forms"), responseBody, "from_partner_upload_forms")
+	diags.Append(fromPartnerUploadFormsResponseDiags...)
+	state.FromPartnerUploadForms, propDiags = lib.ToDynamic(ctx, path.Root("from_partner_upload_forms"), fromPartnerUploadFormsResponse, state.FromPartnerUploadForms.UnderlyingValue())
 	diags.Append(propDiags...)
 	state.EffectiveToPartnerFolderName = types.StringValue(partnerChannelTemplate.EffectiveToPartnerFolderName)
 	state.EffectiveFromPartnerFolderName = types.StringValue(partnerChannelTemplate.EffectiveFromPartnerFolderName)

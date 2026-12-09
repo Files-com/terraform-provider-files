@@ -265,7 +265,8 @@ func (r *partnerChannelResource) Create(ctx context.Context, req resource.Create
 		return
 	}
 
-	partnerChannel, err := r.client.Create(paramsPartnerChannelCreate, files_sdk.WithContext(ctx))
+	var responseBody []byte
+	partnerChannel, err := r.client.Create(paramsPartnerChannelCreate, files_sdk.WithContext(ctx), lib.CaptureResponseBody(&responseBody))
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Error Creating Files PartnerChannel",
@@ -274,7 +275,7 @@ func (r *partnerChannelResource) Create(ctx context.Context, req resource.Create
 		return
 	}
 
-	diags = r.populateResourceModel(ctx, partnerChannel, &plan)
+	diags = r.populateResourceModel(ctx, partnerChannel, &plan, responseBody)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -295,7 +296,8 @@ func (r *partnerChannelResource) Read(ctx context.Context, req resource.ReadRequ
 	paramsPartnerChannelFind := files_sdk.PartnerChannelFindParams{}
 	paramsPartnerChannelFind.Id = state.Id.ValueInt64()
 
-	partnerChannel, err := r.client.Find(paramsPartnerChannelFind, files_sdk.WithContext(ctx))
+	var responseBody []byte
+	partnerChannel, err := r.client.Find(paramsPartnerChannelFind, files_sdk.WithContext(ctx), lib.CaptureResponseBody(&responseBody))
 	if err != nil {
 		if files_sdk.IsNotExist(err) {
 			resp.State.RemoveResource(ctx)
@@ -309,7 +311,7 @@ func (r *partnerChannelResource) Read(ctx context.Context, req resource.ReadRequ
 		return
 	}
 
-	diags = r.populateResourceModel(ctx, partnerChannel, &state)
+	diags = r.populateResourceModel(ctx, partnerChannel, &state, responseBody)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -380,7 +382,8 @@ func (r *partnerChannelResource) Update(ctx context.Context, req resource.Update
 		return
 	}
 
-	partnerChannel, err := r.client.UpdateWithMap(paramsPartnerChannelUpdate, files_sdk.WithContext(ctx))
+	var responseBody []byte
+	partnerChannel, err := r.client.UpdateWithMap(paramsPartnerChannelUpdate, files_sdk.WithContext(ctx), lib.CaptureResponseBody(&responseBody))
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Error Updating Files PartnerChannel",
@@ -389,7 +392,7 @@ func (r *partnerChannelResource) Update(ctx context.Context, req resource.Update
 		return
 	}
 
-	diags = r.populateResourceModel(ctx, partnerChannel, &plan)
+	diags = r.populateResourceModel(ctx, partnerChannel, &plan, responseBody)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -442,7 +445,7 @@ func (r *partnerChannelResource) ImportState(ctx context.Context, req resource.I
 
 }
 
-func (r *partnerChannelResource) populateResourceModel(ctx context.Context, partnerChannel files_sdk.PartnerChannel, state *partnerChannelResourceModel) (diags diag.Diagnostics) {
+func (r *partnerChannelResource) populateResourceModel(ctx context.Context, partnerChannel files_sdk.PartnerChannel, state *partnerChannelResourceModel, responseBody []byte) (diags diag.Diagnostics) {
 	var propDiags diag.Diagnostics
 
 	state.Id = types.Int64Value(partnerChannel.Id)
@@ -460,7 +463,9 @@ func (r *partnerChannelResource) populateResourceModel(ctx context.Context, part
 	diags.Append(propDiags...)
 	state.FromPartnerManagedFolderPaths, propDiags = types.ListValueFrom(ctx, types.StringType, partnerChannel.FromPartnerManagedFolderPaths)
 	diags.Append(propDiags...)
-	state.FromPartnerUploadForms, propDiags = lib.ToDynamic(ctx, path.Root("from_partner_upload_forms"), partnerChannel.FromPartnerUploadForms, state.FromPartnerUploadForms.UnderlyingValue())
+	fromPartnerUploadFormsResponse, fromPartnerUploadFormsResponseDiags := lib.ResponseProperty(path.Root("from_partner_upload_forms"), responseBody, "from_partner_upload_forms")
+	diags.Append(fromPartnerUploadFormsResponseDiags...)
+	state.FromPartnerUploadForms, propDiags = lib.ToDynamic(ctx, path.Root("from_partner_upload_forms"), fromPartnerUploadFormsResponse, state.FromPartnerUploadForms.UnderlyingValue())
 	diags.Append(propDiags...)
 	state.EffectiveToPartnerFolderName = types.StringValue(partnerChannel.EffectiveToPartnerFolderName)
 	state.EffectiveFromPartnerFolderName = types.StringValue(partnerChannel.EffectiveFromPartnerFolderName)
