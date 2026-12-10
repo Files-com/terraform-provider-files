@@ -36,6 +36,7 @@ data "files_custom_domain" "example_custom_domain" {
 - `folder_behavior_id` (Number) Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
 - `ip_addresses` (List of String) Dedicated public IP addresses allocated to this Custom Domain.
 - `outbound_ip_addresses` (List of String) Eligible public IP addresses for Remote Server outbound connections. Empty when this Custom Domain is not eligible for outbound selection.
+- `s3_cors_allowed_origins` (List of String) Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
 - `ssl_certificate_id` (Number) Current SSL certificate ID.
 - `updated_at` (String) When this Custom Domain was last updated.
 - `workspace_id` (Number) Workspace ID (0 for the default workspace).

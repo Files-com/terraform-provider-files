@@ -36,6 +36,7 @@ type customDomainDataSourceModel struct {
 	OutboundIpAddresses      types.List   `tfsdk:"outbound_ip_addresses"`
 	Domain                   types.String `tfsdk:"domain"`
 	Destination              types.String `tfsdk:"destination"`
+	S3CorsAllowedOrigins     types.List   `tfsdk:"s3_cors_allowed_origins"`
 	DnsStatus                types.String `tfsdk:"dns_status"`
 	SslCertificateId         types.Int64  `tfsdk:"ssl_certificate_id"`
 	BrickManaged             types.Bool   `tfsdk:"brick_managed"`
@@ -96,6 +97,11 @@ func (r *customDomainDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 			"destination": schema.StringAttribute{
 				Description: "Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.",
 				Computed:    true,
+			},
+			"s3_cors_allowed_origins": schema.ListAttribute{
+				Description: "Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.",
+				Computed:    true,
+				ElementType: types.StringType,
 			},
 			"dns_status": schema.StringAttribute{
 				Description: "Current DNS verification status.",
@@ -170,6 +176,8 @@ func (r *customDomainDataSource) populateDataSourceModel(ctx context.Context, cu
 	diags.Append(propDiags...)
 	state.Domain = types.StringValue(customDomain.Domain)
 	state.Destination = types.StringValue(customDomain.Destination)
+	state.S3CorsAllowedOrigins, propDiags = types.ListValueFrom(ctx, types.StringType, customDomain.S3CorsAllowedOrigins)
+	diags.Append(propDiags...)
 	state.DnsStatus = types.StringValue(customDomain.DnsStatus)
 	state.SslCertificateId = types.Int64Value(customDomain.SslCertificateId)
 	state.BrickManaged = types.BoolPointerValue(customDomain.BrickManaged)

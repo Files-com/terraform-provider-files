@@ -2,7 +2,7 @@ terraform {
   required_providers {
     files = {
       source = "Files-com/files"
-      version = "X.Y.Z"
+      version = "~> 1.0"
     }
   }
 }

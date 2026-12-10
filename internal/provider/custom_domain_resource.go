@@ -19,6 +19,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier"
 
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 
@@ -46,6 +47,7 @@ type customDomainResourceModel struct {
 	WorkspaceId              types.Int64  `tfsdk:"workspace_id"`
 	AvailableToAllWorkspaces types.Bool   `tfsdk:"available_to_all_workspaces"`
 	Destination              types.String `tfsdk:"destination"`
+	S3CorsAllowedOrigins     types.List   `tfsdk:"s3_cors_allowed_origins"`
 	SslCertificateId         types.Int64  `tfsdk:"ssl_certificate_id"`
 	FolderBehaviorId         types.Int64  `tfsdk:"folder_behavior_id"`
 	Id                       types.Int64  `tfsdk:"id"`
@@ -113,6 +115,15 @@ func (r *customDomainResource) Schema(_ context.Context, _ resource.SchemaReques
 				},
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"s3_cors_allowed_origins": schema.ListAttribute{
+				Description: "Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.",
+				Computed:    true,
+				Optional:    true,
+				ElementType: types.StringType,
+				PlanModifiers: []planmodifier.List{
+					listplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"ssl_certificate_id": schema.Int64Attribute{
@@ -191,6 +202,10 @@ func (r *customDomainResource) Create(ctx context.Context, req resource.CreateRe
 	}
 	paramsCustomDomainCreate.WorkspaceId = plan.WorkspaceId.ValueInt64()
 	paramsCustomDomainCreate.Destination = paramsCustomDomainCreate.Destination.Enum()[plan.Destination.ValueString()]
+	if !plan.S3CorsAllowedOrigins.IsNull() && !plan.S3CorsAllowedOrigins.IsUnknown() {
+		diags = plan.S3CorsAllowedOrigins.ElementsAs(ctx, &paramsCustomDomainCreate.S3CorsAllowedOrigins, false)
+		resp.Diagnostics.Append(diags...)
+	}
 	paramsCustomDomainCreate.FolderBehaviorId = plan.FolderBehaviorId.ValueInt64()
 	paramsCustomDomainCreate.SslCertificateId = plan.SslCertificateId.ValueInt64()
 	paramsCustomDomainCreate.Domain = plan.Domain.ValueString()
@@ -280,6 +295,12 @@ func (r *customDomainResource) Update(ctx context.Context, req resource.UpdateRe
 	if !config.Destination.IsNull() && !config.Destination.IsUnknown() {
 		paramsCustomDomainUpdate["destination"] = config.Destination.ValueString()
 	}
+	if !config.S3CorsAllowedOrigins.IsNull() && !config.S3CorsAllowedOrigins.IsUnknown() {
+		var updateS3CorsAllowedOrigins []string
+		diags = config.S3CorsAllowedOrigins.ElementsAs(ctx, &updateS3CorsAllowedOrigins, false)
+		resp.Diagnostics.Append(diags...)
+		paramsCustomDomainUpdate["s3_cors_allowed_origins"] = updateS3CorsAllowedOrigins
+	}
 	if !config.FolderBehaviorId.IsNull() && !config.FolderBehaviorId.IsUnknown() {
 		paramsCustomDomainUpdate["folder_behavior_id"] = config.FolderBehaviorId.ValueInt64()
 	}
@@ -366,6 +387,8 @@ func (r *customDomainResource) populateResourceModel(ctx context.Context, custom
 	diags.Append(propDiags...)
 	state.Domain = types.StringValue(customDomain.Domain)
 	state.Destination = types.StringValue(customDomain.Destination)
+	state.S3CorsAllowedOrigins, propDiags = types.ListValueFrom(ctx, types.StringType, customDomain.S3CorsAllowedOrigins)
+	diags.Append(propDiags...)
 	state.DnsStatus = types.StringValue(customDomain.DnsStatus)
 	state.SslCertificateId = types.Int64Value(customDomain.SslCertificateId)
 	state.BrickManaged = types.BoolPointerValue(customDomain.BrickManaged)
