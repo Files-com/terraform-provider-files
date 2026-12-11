@@ -418,6 +418,7 @@ Read-Only:
 - `add_user_to_group` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--add_user_to_group))
 - `agent_compute` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--agent_compute))
 - `aggregate` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--aggregate))
+- `ai` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--ai))
 - `application_action` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--application_action))
 - `as2_send` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--as2_send))
 - `copy_file` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--copy_file))
@@ -538,6 +539,7 @@ Read-Only:
 
 Read-Only:
 
+- `group_by` (String) A bare Files TransformScript expression, no braces.
 - `on_error` (Attributes List) Error handlers. Each item selects an error pattern and whether to continue or propagate it. (see [below for nested schema](#nestedatt--definition--nodes--aggregate--config--on_error))
 
 <a id="nestedatt--definition--nodes--aggregate--config--on_error"></a>
@@ -547,6 +549,42 @@ Read-Only:
 
 - `action` (String)
 - `error` (String) A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+
+
+
+
+<a id="nestedatt--definition--nodes--ai"></a>
+### Nested Schema for `definition.nodes.ai`
+
+Read-Only:
+
+- `config` (Attributes) Configuration fields for this node type. (see [below for nested schema](#nestedatt--definition--nodes--ai--config))
+- `id` (String) Unique node ID within the graph.
+- `return` (Boolean) Whether this node's output is included in the Automation result.
+
+<a id="nestedatt--definition--nodes--ai--config"></a>
+### Nested Schema for `definition.nodes.ai.config`
+
+Read-Only:
+
+- `input_script` (String)
+- `model` (String)
+- `on_error` (Attributes List) Error handlers. Each item selects an error pattern and whether to continue or propagate it. (see [below for nested schema](#nestedatt--definition--nodes--ai--config--on_error))
+- `output_schema` (Attributes) JSON Schema shared by all offered AI models. Use objects with all properties required and additionalProperties false, arrays, scalar types, nullable types, scalar enums, anyOf, and nonrecursive local $defs references. Other keywords are rejected when saving. (see [below for nested schema](#nestedatt--definition--nodes--ai--config--output_schema))
+- `output_script` (String)
+- `prompt` (String)
+
+<a id="nestedatt--definition--nodes--ai--config--on_error"></a>
+### Nested Schema for `definition.nodes.ai.config.on_error`
+
+Read-Only:
+
+- `action` (String)
+- `error` (String) A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+
+
+<a id="nestedatt--definition--nodes--ai--config--output_schema"></a>
+### Nested Schema for `definition.nodes.ai.config.output_schema`
 
 
 
