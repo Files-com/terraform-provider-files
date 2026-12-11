@@ -184,6 +184,7 @@ func (p *filesProvider) DataSources(_ context.Context) []func() datasource.DataS
 		NewAs2PartnerDataSource,
 		NewAs2StationDataSource,
 		NewAutomationDataSource,
+		NewAutomationFormFillerPreviewDataSource,
 		NewAutomationRunDataSource,
 		NewAutomationVersionDataSource,
 		NewBehaviorDataSource,

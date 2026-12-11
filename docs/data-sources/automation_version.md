@@ -79,6 +79,7 @@ Read-Only:
 - `extract` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--extract))
 - `filter` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--filter))
 - `for_each` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--for_each))
+- `form_filler` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--form_filler))
 - `gpg_decrypt` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--gpg_decrypt))
 - `gpg_encrypt` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--gpg_encrypt))
 - `http_request` (Attributes) (see [below for nested schema](#nestedatt--definition--nodes--http_request))
@@ -646,6 +647,39 @@ Read-Only:
 
 <a id="nestedatt--definition--nodes--for_each--config--on_error"></a>
 ### Nested Schema for `definition.nodes.for_each.config.on_error`
+
+Read-Only:
+
+- `action` (String)
+- `error` (String) A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+
+
+
+
+<a id="nestedatt--definition--nodes--form_filler"></a>
+### Nested Schema for `definition.nodes.form_filler`
+
+Read-Only:
+
+- `config` (Attributes) Configuration fields for this node type. (see [below for nested schema](#nestedatt--definition--nodes--form_filler--config))
+- `id` (String) Unique node ID within the graph.
+- `return` (Boolean) Whether this node's output is included in the Automation result.
+
+<a id="nestedatt--definition--nodes--form_filler--config"></a>
+### Nested Schema for `definition.nodes.form_filler.config`
+
+Read-Only:
+
+- `destination` (String) A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+- `flatten_pdf` (Boolean)
+- `mapping_script` (String)
+- `on_error` (Attributes List) Error handlers. Each item selects an error pattern and whether to continue or propagate it. (see [below for nested schema](#nestedatt--definition--nodes--form_filler--config--on_error))
+- `overwrite_files` (Boolean)
+- `shrink_pdf_text` (Boolean)
+- `template_file` (String)
+
+<a id="nestedatt--definition--nodes--form_filler--config--on_error"></a>
+### Nested Schema for `definition.nodes.form_filler.config.on_error`
 
 Read-Only:
 

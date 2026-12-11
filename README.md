@@ -352,7 +352,7 @@ FILES_MOCK_MODE=simulation bundle exec puma
 ## Usage
 
 The macOS provider binaries require macOS 13 or later. Building from source
-requires Go 1.27.4 or later.
+requires Go 1.27.5 or later.
 
 See the [docs](./docs) directory for Resource and Data Source examples and documentation.
 
