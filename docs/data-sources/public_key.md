@@ -49,6 +49,8 @@ data "files_public_key" "example_public_key" {
 - `fingerprint_sha256` (String) Public key fingerprint (SHA256)
 - `generated_private_key` (String, Sensitive) Available for 60 minutes after key creation, only to the API key or login session that requested generation.
 - `generated_public_key` (String) Only returned when generating keys. Public key generated for the user.
+- `key_size` (Number) SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+- `key_type` (String) SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
 - `last_login_at` (String) Key's most recent login time via SFTP
 - `status` (String) Only returned when generating keys. Can be invalid, not_generated, generating, complete
 - `title` (String) Public key title

@@ -57,6 +57,8 @@ type publicKeyResourceModel struct {
 	Expired                    types.Bool   `tfsdk:"expired"`
 	Fingerprint                types.String `tfsdk:"fingerprint"`
 	FingerprintSha256          types.String `tfsdk:"fingerprint_sha256"`
+	KeyType                    types.String `tfsdk:"key_type"`
+	KeySize                    types.Int64  `tfsdk:"key_size"`
 	Status                     types.String `tfsdk:"status"`
 	LastLoginAt                types.String `tfsdk:"last_login_at"`
 	GeneratedPrivateKey        types.String `tfsdk:"generated_private_key"`
@@ -177,6 +179,14 @@ func (r *publicKeyResource) resourceSchema() schema.Schema {
 			},
 			"fingerprint_sha256": schema.StringAttribute{
 				Description: "Public key fingerprint (SHA256)",
+				Computed:    true,
+			},
+			"key_type": schema.StringAttribute{
+				Description: "SSH public key type. Not available while a key is being generated or if the key cannot be parsed.",
+				Computed:    true,
+			},
+			"key_size": schema.Int64Attribute{
+				Description: "SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.",
 				Computed:    true,
 			},
 			"status": schema.StringAttribute{
@@ -398,6 +408,8 @@ func (r *publicKeyResource) populateResourceModel(ctx context.Context, publicKey
 	state.Expired = types.BoolPointerValue(publicKey.Expired)
 	state.Fingerprint = types.StringValue(publicKey.Fingerprint)
 	state.FingerprintSha256 = types.StringValue(publicKey.FingerprintSha256)
+	state.KeyType = types.StringValue(publicKey.KeyType)
+	state.KeySize = types.Int64Value(publicKey.KeySize)
 	state.Status = types.StringValue(publicKey.Status)
 	if err := lib.TimeToStringType(ctx, path.Root("last_login_at"), publicKey.LastLoginAt, &state.LastLoginAt); err != nil {
 		diags.AddError(
