@@ -325,7 +325,7 @@ resource "files_site" "example_site" {
 - `revoke_bundle_access_on_disable_or_delete` (Boolean) Auto-removes bundles for disabled/deleted users and enforces bundle expiry within user access period.
 - `root_folder_behaviors_apply_to_workspaces` (Boolean) If true, supported protective behaviors at the site root also apply within named workspaces. Requires restrict_root_folder_behaviors_to_site_admins to be enabled.
 - `s3_compatible_endpoint_enabled` (Boolean) Is the S3-compatible endpoint enabled for all users and workspaces on this site? Defaults to true. When false, user and group S3 permissions do not allow access.
-- `session_expiry_minutes` (Number) Session expiry in minutes
+- `session_expiry_minutes` (Number) Session expiry in minutes, from 15 to 10080. Set to null to use the default.
 - `sftp_enabled` (Boolean) Is SFTP enabled?
 - `sftp_finalize_partial_uploads` (Boolean) Finalize partial SFTP uploads from interrupted connections? Default: true.
 - `sftp_host_key_type` (String) Sftp Host Key Type

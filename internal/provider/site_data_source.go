@@ -920,7 +920,7 @@ func (r *siteDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, r
 				Computed:    true,
 			},
 			"session_expiry_minutes": schema.Int64Attribute{
-				Description: "Session expiry in minutes",
+				Description: "Session expiry in minutes, from 15 to 10080. Set to null to use the default.",
 				Computed:    true,
 			},
 			"snapshot_sharing_enabled": schema.BoolAttribute{

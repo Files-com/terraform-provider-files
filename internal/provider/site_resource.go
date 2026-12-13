@@ -1437,7 +1437,7 @@ func (r *siteResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 				},
 			},
 			"session_expiry_minutes": schema.Int64Attribute{
-				Description: "Session expiry in minutes",
+				Description: "Session expiry in minutes, from 15 to 10080. Set to null to use the default.",
 				Computed:    true,
 				Optional:    true,
 				PlanModifiers: []planmodifier.Int64{
