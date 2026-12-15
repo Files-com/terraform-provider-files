@@ -7,5 +7,6 @@ resource "files_gpg_key" "example_gpg_key" {
   generate_keypair    = false
   generate_full_name  = "John Doe"
   generate_email      = "jdoe@example.com"
+  generate_key_type   = "rsa"
 }
 

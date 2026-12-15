@@ -37,6 +37,8 @@ type gpgKeyDataSourceModel struct {
 	PartnerId             types.Int64  `tfsdk:"partner_id"`
 	PartnerName           types.String `tfsdk:"partner_name"`
 	UserId                types.Int64  `tfsdk:"user_id"`
+	Status                types.String `tfsdk:"status"`
+	StatusMessage         types.String `tfsdk:"status_message"`
 	PublicKeyMd5          types.String `tfsdk:"public_key_md5"`
 	PrivateKeyMd5         types.String `tfsdk:"private_key_md5"`
 	GeneratedPublicKey    types.String `tfsdk:"generated_public_key"`
@@ -97,6 +99,14 @@ func (r *gpgKeyDataSource) Schema(_ context.Context, _ datasource.SchemaRequest,
 			},
 			"user_id": schema.Int64Attribute{
 				Description: "User ID who owns this GPG Key, if applicable.",
+				Computed:    true,
+			},
+			"status": schema.StringAttribute{
+				Description: "Key generation status. Only returned for generated keys.",
+				Computed:    true,
+			},
+			"status_message": schema.StringAttribute{
+				Description: "Key generation error message. Only returned for generated keys.",
 				Computed:    true,
 			},
 			"public_key_md5": schema.StringAttribute{
@@ -167,6 +177,8 @@ func (r *gpgKeyDataSource) populateDataSourceModel(ctx context.Context, gpgKey f
 	state.PartnerId = types.Int64Value(gpgKey.PartnerId)
 	state.PartnerName = types.StringValue(gpgKey.PartnerName)
 	state.UserId = types.Int64Value(gpgKey.UserId)
+	state.Status = types.StringValue(gpgKey.Status)
+	state.StatusMessage = types.StringValue(gpgKey.StatusMessage)
 	state.PublicKeyMd5 = types.StringValue(gpgKey.PublicKeyMd5)
 	state.PrivateKeyMd5 = types.StringValue(gpgKey.PrivateKeyMd5)
 	state.GeneratedPublicKey = types.StringValue(gpgKey.GeneratedPublicKey)

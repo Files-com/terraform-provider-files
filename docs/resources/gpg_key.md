@@ -28,6 +28,7 @@ resource "files_gpg_key" "example_gpg_key" {
   generate_keypair    = false
   generate_full_name  = "John Doe"
   generate_email      = "jdoe@example.com"
+  generate_key_type   = "rsa"
 }
 ```
 
@@ -45,6 +46,7 @@ resource "files_gpg_key" "example_gpg_key" {
 - `generate_email` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Email address of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
 - `generate_expires_at` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Expiration date of the key. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
 - `generate_full_name` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Full name of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
+- `generate_key_type` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
 - `generate_keypair` (Boolean, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) If true, generate a new GPG key pair. Can not be used with `public_key`/`private_key`
 - `partner_id` (Number) Partner ID who owns this GPG Key, if applicable.
 - `private_key` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) The GPG private key
@@ -63,6 +65,8 @@ resource "files_gpg_key" "example_gpg_key" {
 - `private_key_md5` (String) MD5 hash of the GPG private key.
 - `private_key_password_md5` (String) GPG private key password. Only required for password protected keys.
 - `public_key_md5` (String) MD5 hash of the GPG public key
+- `status` (String) Key generation status. Only returned for generated keys.
+- `status_message` (String) Key generation error message. Only returned for generated keys.
 
 ## Import
 

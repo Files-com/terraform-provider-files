@@ -11,6 +11,7 @@ import (
 	gpg_key "github.com/Files-com/files-sdk-go/v3/gpgkey"
 	"github.com/Files-com/terraform-provider-files/lib"
 
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -23,6 +24,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -53,9 +55,12 @@ type gpgKeyResourceModel struct {
 	GenerateKeypair       types.Bool   `tfsdk:"generate_keypair"`
 	GenerateFullName      types.String `tfsdk:"generate_full_name"`
 	GenerateEmail         types.String `tfsdk:"generate_email"`
+	GenerateKeyType       types.String `tfsdk:"generate_key_type"`
 	Id                    types.Int64  `tfsdk:"id"`
 	ExpiresAt             types.String `tfsdk:"expires_at"`
 	PartnerName           types.String `tfsdk:"partner_name"`
+	Status                types.String `tfsdk:"status"`
+	StatusMessage         types.String `tfsdk:"status_message"`
 	PublicKeyMd5          types.String `tfsdk:"public_key_md5"`
 	PrivateKeyMd5         types.String `tfsdk:"private_key_md5"`
 	GeneratedPublicKey    types.String `tfsdk:"generated_public_key"`
@@ -171,6 +176,17 @@ func (r *gpgKeyResource) resourceSchema() schema.Schema {
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
+			"generate_key_type": schema.StringAttribute{
+				Description: "Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.",
+				Optional:    true,
+				WriteOnly:   true,
+				Validators: []validator.String{
+					stringvalidator.OneOf("rsa", "gnupg_hybrid", "rfc9980"),
+				},
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplace(),
+				},
+			},
 			"id": schema.Int64Attribute{
 				Description: "GPG key ID.",
 				Computed:    true,
@@ -184,6 +200,17 @@ func (r *gpgKeyResource) resourceSchema() schema.Schema {
 			},
 			"partner_name": schema.StringAttribute{
 				Description: "Name of the Partner who owns this GPG Key, if applicable.",
+				Computed:    true,
+			},
+			"status": schema.StringAttribute{
+				Description: "Key generation status. Only returned for generated keys.",
+				Computed:    true,
+				Validators: []validator.String{
+					stringvalidator.OneOf("error", "not_set", "to_be_generated", "generating", "complete"),
+				},
+			},
+			"status_message": schema.StringAttribute{
+				Description: "Key generation error message. Only returned for generated keys.",
 				Computed:    true,
 			},
 			"public_key_md5": schema.StringAttribute{
@@ -255,6 +282,7 @@ func (r *gpgKeyResource) Create(ctx context.Context, req resource.CreateRequest,
 	}
 	paramsGpgKeyCreate.GenerateFullName = config.GenerateFullName.ValueString()
 	paramsGpgKeyCreate.GenerateEmail = config.GenerateEmail.ValueString()
+	paramsGpgKeyCreate.GenerateKeyType = paramsGpgKeyCreate.GenerateKeyType.Enum()[config.GenerateKeyType.ValueString()]
 
 	if resp.Diagnostics.HasError() {
 		return
@@ -427,6 +455,8 @@ func (r *gpgKeyResource) populateResourceModel(ctx context.Context, gpgKey files
 	state.PartnerId = types.Int64Value(gpgKey.PartnerId)
 	state.PartnerName = types.StringValue(gpgKey.PartnerName)
 	state.UserId = types.Int64Value(gpgKey.UserId)
+	state.Status = types.StringValue(gpgKey.Status)
+	state.StatusMessage = types.StringValue(gpgKey.StatusMessage)
 	state.PublicKeyMd5 = types.StringValue(gpgKey.PublicKeyMd5)
 	state.PrivateKeyMd5 = types.StringValue(gpgKey.PrivateKeyMd5)
 	state.GeneratedPublicKey = types.StringValue(gpgKey.GeneratedPublicKey)
