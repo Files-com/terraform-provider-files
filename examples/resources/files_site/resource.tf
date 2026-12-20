@@ -124,6 +124,7 @@ resource "files_site" "example_site" {
   users_can_create_api_keys                                   = false
   users_can_create_ssh_keys                                   = false
   show_user_notifications_log_in_link                         = false
+  exavault_api_available                                      = false
   sftp_host_key_type                                          = "default"
   active_sftp_host_key_id                                     = 1
   active_sftp_host_key_ids                                    = [1]

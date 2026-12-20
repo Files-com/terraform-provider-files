@@ -118,6 +118,7 @@ type siteResourceModel struct {
 	DomainHstsHeader                                     types.Bool    `tfsdk:"domain_hsts_header"`
 	DomainLetsencryptChain                               types.String  `tfsdk:"domain_letsencrypt_chain"`
 	Email                                                types.String  `tfsdk:"email"`
+	ExavaultApiAvailable                                 types.Bool    `tfsdk:"exavault_api_available"`
 	Fedramp                                              types.Bool    `tfsdk:"fedramp"`
 	FilesComRemoteServerEnabled                          types.Bool    `tfsdk:"files_com_remote_server_enabled"`
 	FtpEnabled                                           types.Bool    `tfsdk:"ftp_enabled"`
@@ -890,6 +891,14 @@ func (r *siteResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 				Optional:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"exavault_api_available": schema.BoolAttribute{
+				Description: "Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.",
+				Computed:    true,
+				Optional:    true,
+				PlanModifiers: []planmodifier.Bool{
+					boolplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"fedramp": schema.BoolAttribute{
@@ -2161,6 +2170,9 @@ func (r *siteResource) Update(ctx context.Context, req resource.UpdateRequest, r
 	if !config.ShowUserNotificationsLogInLink.IsNull() && !config.ShowUserNotificationsLogInLink.IsUnknown() {
 		paramsSiteUpdate["show_user_notifications_log_in_link"] = config.ShowUserNotificationsLogInLink.ValueBool()
 	}
+	if !config.ExavaultApiAvailable.IsNull() && !config.ExavaultApiAvailable.IsUnknown() {
+		paramsSiteUpdate["exavault_api_available"] = config.ExavaultApiAvailable.ValueBool()
+	}
 	if !config.SftpHostKeyType.IsNull() && !config.SftpHostKeyType.IsUnknown() {
 		paramsSiteUpdate["sftp_host_key_type"] = config.SftpHostKeyType.ValueString()
 	}
@@ -2456,6 +2468,7 @@ func (r *siteResource) populateResourceModel(ctx context.Context, site files_sdk
 	state.DomainHstsHeader = types.BoolPointerValue(site.DomainHstsHeader)
 	state.DomainLetsencryptChain = types.StringValue(site.DomainLetsencryptChain)
 	state.Email = types.StringValue(site.Email)
+	state.ExavaultApiAvailable = types.BoolPointerValue(site.ExavaultApiAvailable)
 	state.Fedramp = types.BoolPointerValue(site.Fedramp)
 	state.FilesComRemoteServerEnabled = types.BoolPointerValue(site.FilesComRemoteServerEnabled)
 	state.FtpEnabled = types.BoolPointerValue(site.FtpEnabled)

@@ -99,6 +99,7 @@ data "files_site" "example_site" {
 - `email` (String) Main email for this site
 - `email_footer_custom_text` (String) Custom footer text for system-generated emails (as Markdown). Supports standard strftime date/time patterns like %Y (4-digit year), %m (month), %d (day).
 - `enforce_parent_site_user_ip_restrictions` (Boolean) Require Parent Site users entering this Child Site to match its allowed IP addresses in addition to their existing IP restrictions. Applies to all Workspaces. Defaults to false.
+- `exavault_api_available` (Boolean) Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
 - `fedramp` (Boolean) Are FedRAMP security restrictions enabled for this site?
 - `file_activity_events_enabled` (Boolean) If true, file operations produce file_action.activity.v1 EventChannel events in all workspaces. Defaults to false; subscription filters and workspace access still control delivery.
 - `files_com_remote_server_enabled` (Boolean) Allow other Files.com sites to use this site's API keys for native Files.com Remote Server connections? Defaults to true and applies to all keys and workspaces on this site. When false, new pairings and access through existing connections are rejected without revoking keys or deleting connections. Re-enabling permits access again with usable keys. Does not disable this site's connections to other sites, ordinary API access, or Connected Sites.
