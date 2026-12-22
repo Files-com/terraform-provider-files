@@ -158,14 +158,14 @@ resource "files_remote_server" "example_remote_server" {
 - `aws_access_key` (String) AWS Access Key.
 - `aws_secret_key` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) AWS: secret key.
 - `azure_blob_storage_access_key` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Azure Blob Storage: Access Key
-- `azure_blob_storage_account` (String) Azure Blob Storage: Account name
+- `azure_blob_storage_account` (String) Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
 - `azure_blob_storage_container` (String) Azure Blob Storage: Container name
-- `azure_blob_storage_dns_suffix` (String) Azure Blob Storage: Custom DNS suffix
+- `azure_blob_storage_dns_suffix` (String) Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 - `azure_blob_storage_hierarchical_namespace` (Boolean) Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
 - `azure_blob_storage_sas_token` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Azure Blob Storage: Shared Access Signature (SAS) token
 - `azure_files_storage_access_key` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Azure File Storage: Access Key
-- `azure_files_storage_account` (String) Azure Files: Storage Account name
-- `azure_files_storage_dns_suffix` (String) Azure Files: Custom DNS suffix
+- `azure_files_storage_account` (String) Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+- `azure_files_storage_dns_suffix` (String) Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 - `azure_files_storage_sas_token` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Azure File Storage: Shared Access Signature (SAS) token
 - `azure_files_storage_share_name` (String) Azure Files:  Storage Share name
 - `backblaze_b2_application_key` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Backblaze B2 Cloud Storage: applicationKey
@@ -175,7 +175,7 @@ resource "files_remote_server" "example_remote_server" {
 - `buffer_uploads` (String) If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
 - `cloudflare_access_key` (String) Cloudflare: Access Key.
 - `cloudflare_bucket` (String) Cloudflare: Bucket name
-- `cloudflare_endpoint` (String) Cloudflare: endpoint
+- `cloudflare_endpoint` (String) Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
 - `cloudflare_secret_key` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Cloudflare: Secret Key
 - `custom_domain_id` (Number) Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires enable_dedicated_ips and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
 - `description` (String) Internal description for your reference
@@ -195,7 +195,7 @@ resource "files_remote_server" "example_remote_server" {
 - `google_cloud_storage_project_id` (String) Google Cloud Storage: Project ID
 - `google_cloud_storage_s3_compatible_access_key` (String) Google Cloud Storage: S3-compatible Access Key.
 - `google_cloud_storage_s3_compatible_secret_key` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Google Cloud Storage: S3-compatible secret key
-- `hostname` (String) Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+- `hostname` (String) Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
 - `linode_access_key` (String) Linode: Access Key
 - `linode_bucket` (String) Linode: Bucket name
 - `linode_region` (String) Linode: region
@@ -203,7 +203,7 @@ resource "files_remote_server" "example_remote_server" {
 - `max_connections` (Number) Max number of parallel connections.  Ignored for S3 connections (we will parallelize these as much as possible).
 - `name` (String) Internal name for your reference
 - `one_drive_account_type` (String) OneDrive: Either personal or business_other account types
-- `outbound_agent_id` (Number) Route traffic to outbound on a files-agent
+- `outbound_agent_id` (Number) Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
 - `password` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Password, if needed.
 - `pin_to_site_region` (Boolean) If true, we will ensure that all communications with this remote server are made through the primary region of the site.  This setting can also be overridden by a site-wide setting which will force it to true.
 - `port` (Number) Port for remote server. For Agent Remote Servers, the Agent reports its downstream proxy port at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
@@ -216,7 +216,7 @@ resource "files_remote_server" "example_remote_server" {
 - `s3_bucket` (String) S3 bucket name
 - `s3_compatible_access_key` (String) S3-compatible: Access Key
 - `s3_compatible_bucket` (String) S3-compatible: Bucket name
-- `s3_compatible_endpoint` (String) S3-compatible: endpoint
+- `s3_compatible_endpoint` (String) S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
 - `s3_compatible_region` (String) S3-compatible: region
 - `s3_compatible_secret_key` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) S3-compatible: Secret Key
 - `s3_compatible_virtual_hosted_style` (Boolean) S3-compatible: If true, use virtual-hosted-style URLs instead of path-style URLs

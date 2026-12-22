@@ -153,7 +153,7 @@ func (r *remoteServerDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 				Computed:    true,
 			},
 			"hostname": schema.StringAttribute{
-				Description: "Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.",
+				Description: "Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.",
 				Computed:    true,
 			},
 			"remote_home_path": schema.StringAttribute{
@@ -337,7 +337,7 @@ func (r *remoteServerDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 				Computed:    true,
 			},
 			"azure_blob_storage_account": schema.StringAttribute{
-				Description: "Azure Blob Storage: Account name",
+				Description: "Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.",
 				Computed:    true,
 			},
 			"azure_blob_storage_container": schema.StringAttribute{
@@ -349,11 +349,11 @@ func (r *remoteServerDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 				Computed:    true,
 			},
 			"azure_blob_storage_dns_suffix": schema.StringAttribute{
-				Description: "Azure Blob Storage: Custom DNS suffix",
+				Description: "Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.",
 				Computed:    true,
 			},
 			"azure_files_storage_account": schema.StringAttribute{
-				Description: "Azure Files: Storage Account name",
+				Description: "Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.",
 				Computed:    true,
 			},
 			"azure_files_storage_share_name": schema.StringAttribute{
@@ -361,7 +361,7 @@ func (r *remoteServerDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 				Computed:    true,
 			},
 			"azure_files_storage_dns_suffix": schema.StringAttribute{
-				Description: "Azure Files: Custom DNS suffix",
+				Description: "Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.",
 				Computed:    true,
 			},
 			"s3_compatible_bucket": schema.StringAttribute{
@@ -369,7 +369,7 @@ func (r *remoteServerDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 				Computed:    true,
 			},
 			"s3_compatible_endpoint": schema.StringAttribute{
-				Description: "S3-compatible: endpoint",
+				Description: "S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.",
 				Computed:    true,
 			},
 			"s3_compatible_region": schema.StringAttribute{
@@ -426,7 +426,7 @@ func (r *remoteServerDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 				Computed:    true,
 			},
 			"outbound_agent_id": schema.Int64Attribute{
-				Description: "Route traffic to outbound on a files-agent",
+				Description: "Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.",
 				Computed:    true,
 			},
 			"filebase_bucket": schema.StringAttribute{
@@ -450,7 +450,7 @@ func (r *remoteServerDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 				Computed:    true,
 			},
 			"cloudflare_endpoint": schema.StringAttribute{
-				Description: "Cloudflare: endpoint",
+				Description: "Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.",
 				Computed:    true,
 			},
 			"dropbox_teams": schema.BoolAttribute{

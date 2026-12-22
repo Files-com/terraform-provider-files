@@ -37,7 +37,7 @@ resource "files_as2_partner" "example_as2_partner" {
 
 - `as2_station_id` (Number) ID of the AS2 Station associated with this partner.
 - `name` (String) The partner's formal AS2 name.
-- `uri` (String) Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+- `uri` (String) Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.
 
 ### Optional
 

@@ -112,7 +112,7 @@ func (r *as2PartnerResource) resourceSchema() schema.Schema {
 				Required:    true,
 			},
 			"uri": schema.StringAttribute{
-				Description: "Public URI where we will send the AS2 messages (via HTTP/HTTPS).",
+				Description: "Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.",
 				Required:    true,
 			},
 			"server_certificate": schema.StringAttribute{

@@ -96,19 +96,19 @@ data "files_remote_server" "example_remote_server" {
 - `auth_status` (String) Either `in_setup` or `complete`
 - `authentication_method` (String) Type of authentication method to use
 - `aws_access_key` (String) AWS Access Key.
-- `azure_blob_storage_account` (String) Azure Blob Storage: Account name
+- `azure_blob_storage_account` (String) Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
 - `azure_blob_storage_container` (String) Azure Blob Storage: Container name
-- `azure_blob_storage_dns_suffix` (String) Azure Blob Storage: Custom DNS suffix
+- `azure_blob_storage_dns_suffix` (String) Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 - `azure_blob_storage_hierarchical_namespace` (Boolean) Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
-- `azure_files_storage_account` (String) Azure Files: Storage Account name
-- `azure_files_storage_dns_suffix` (String) Azure Files: Custom DNS suffix
+- `azure_files_storage_account` (String) Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+- `azure_files_storage_dns_suffix` (String) Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 - `azure_files_storage_share_name` (String) Azure Files:  Storage Share name
 - `backblaze_b2_bucket` (String) Backblaze B2 Cloud Storage: Bucket name
 - `backblaze_b2_s3_endpoint` (String) Backblaze B2 Cloud Storage: S3 Endpoint
 - `buffer_uploads` (String) If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
 - `cloudflare_access_key` (String) Cloudflare: Access Key.
 - `cloudflare_bucket` (String) Cloudflare: Bucket name
-- `cloudflare_endpoint` (String) Cloudflare: endpoint
+- `cloudflare_endpoint` (String) Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
 - `custom_domain_id` (Number) Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires enable_dedicated_ips and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
 - `description` (String) Internal description for your reference
 - `direct_transfer_available` (Boolean) Whether the Files Agent Proxy recently validated a direct transfer connection. `true` means a direct connection was recently validated (actual availability can vary by client network), `false` means direct transfers are enabled but not currently available, and `null` means direct transfers are disabled or unsupported. Only provided for a connected Files Agent when showing a single Remote Server.
@@ -130,14 +130,14 @@ data "files_remote_server" "example_remote_server" {
 - `google_cloud_storage_oauth_scope` (String) Google Cloud Storage: OAuth scope. Can be https://www.googleapis.com/auth/devstorage.read_only or https://www.googleapis.com/auth/devstorage.read_write.
 - `google_cloud_storage_project_id` (String) Google Cloud Storage: Project ID
 - `google_cloud_storage_s3_compatible_access_key` (String) Google Cloud Storage: S3-compatible Access Key.
-- `hostname` (String) Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+- `hostname` (String) Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
 - `linode_access_key` (String) Linode: Access Key
 - `linode_bucket` (String) Linode: Bucket name
 - `linode_region` (String) Linode: region
 - `max_connections` (Number) Max number of parallel connections.  Ignored for S3 connections (we will parallelize these as much as possible).
 - `name` (String) Internal name for your reference
 - `one_drive_account_type` (String) OneDrive: Either personal or business_other account types
-- `outbound_agent_id` (Number) Route traffic to outbound on a files-agent
+- `outbound_agent_id` (Number) Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
 - `outbound_ip_addresses` (List of String) Current eligible public IP addresses for the selected Custom Domain. Any address in this list may originate a connection. Empty when no domain is selected or its configuration is unavailable. Only included in responses for a single Remote Server.
 - `pin_to_site_region` (Boolean) If true, we will ensure that all communications with this remote server are made through the primary region of the site.  This setting can also be overridden by a site-wide setting which will force it to true.
 - `pinned_region` (String) If set, all communications with this remote server are made through the provided region.
@@ -150,7 +150,7 @@ data "files_remote_server" "example_remote_server" {
 - `s3_bucket` (String) S3 bucket name
 - `s3_compatible_access_key` (String) S3-compatible: Access Key
 - `s3_compatible_bucket` (String) S3-compatible: Bucket name
-- `s3_compatible_endpoint` (String) S3-compatible: endpoint
+- `s3_compatible_endpoint` (String) S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
 - `s3_compatible_region` (String) S3-compatible: region
 - `s3_compatible_virtual_hosted_style` (Boolean) S3-compatible: If true, use virtual-hosted-style URLs instead of path-style URLs
 - `s3_kms_key_id` (String) ARN of the AWS KMS key that encrypts files written to the bucket (SSE-KMS). Leave blank unless your bucket requires a specific key.
