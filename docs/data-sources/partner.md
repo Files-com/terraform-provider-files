@@ -38,7 +38,8 @@ data "files_partner" "example_partner" {
 - `name` (String) The name of the Partner.
 - `notes` (String) Notes about this Partner.
 - `partner_admin_ids` (List of Number) Array of User IDs that are Partner Admins for this Partner.
-- `partner_channel_template_id` (Number) ID of the Partner Channel Template assigned to this Partner.
+- `partner_channel_template_id` (Number) First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+- `partner_channel_template_ids` (List of Number) IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
 - `partnership_role` (String) This site's role for this Partner in Connected Sites relationships. `host` is a Partner this site configured. `guest` is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. `host_and_guest` is a configured Partner that is also the guest side of a connection. Promote a `guest` Partner by setting this to `host_and_guest` together with a `root_folder`.
 - `responsible_group_id` (Number) ID of the Group responsible for this Partner.
 - `responsible_user_id` (Number) ID of the User responsible for this Partner.

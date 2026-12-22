@@ -44,6 +44,7 @@ type partnerDataSourceModel struct {
 	Notes                      types.String  `tfsdk:"notes"`
 	PartnerAdminIds            types.List    `tfsdk:"partner_admin_ids"`
 	PartnerChannelTemplateId   types.Int64   `tfsdk:"partner_channel_template_id"`
+	PartnerChannelTemplateIds  types.List    `tfsdk:"partner_channel_template_ids"`
 	PartnershipRole            types.String  `tfsdk:"partnership_role"`
 	ResponsibleGroupId         types.Int64   `tfsdk:"responsible_group_id"`
 	ResponsibleUserId          types.Int64   `tfsdk:"responsible_user_id"`
@@ -134,8 +135,13 @@ func (r *partnerDataSource) Schema(_ context.Context, _ datasource.SchemaRequest
 				ElementType: types.Int64Type,
 			},
 			"partner_channel_template_id": schema.Int64Attribute{
-				Description: "ID of the Partner Channel Template assigned to this Partner.",
+				Description: "First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.",
 				Computed:    true,
+			},
+			"partner_channel_template_ids": schema.ListAttribute{
+				Description: "IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.",
+				Computed:    true,
+				ElementType: types.Int64Type,
 			},
 			"partnership_role": schema.StringAttribute{
 				Description: "This site's role for this Partner in Connected Sites relationships. `host` is a Partner this site configured. `guest` is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. `host_and_guest` is a configured Partner that is also the guest side of a connection. Promote a `guest` Partner by setting this to `host_and_guest` together with a `root_folder`.",
@@ -219,6 +225,8 @@ func (r *partnerDataSource) populateDataSourceModel(ctx context.Context, partner
 	state.PartnerAdminIds, propDiags = types.ListValueFrom(ctx, types.Int64Type, partner.PartnerAdminIds)
 	diags.Append(propDiags...)
 	state.PartnerChannelTemplateId = types.Int64Value(partner.PartnerChannelTemplateId)
+	state.PartnerChannelTemplateIds, propDiags = types.ListValueFrom(ctx, types.Int64Type, partner.PartnerChannelTemplateIds)
+	diags.Append(propDiags...)
 	state.PartnershipRole = types.StringValue(partner.PartnershipRole)
 	state.ResponsibleGroupId = types.Int64Value(partner.ResponsibleGroupId)
 	state.ResponsibleUserId = types.Int64Value(partner.ResponsibleUserId)

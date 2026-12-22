@@ -8,6 +8,7 @@ resource "files_partner" "example_partner" {
   cc_emails_to_responsible_party = false
   notes                          = "This is a note about the partner."
   partner_channel_template_id    = 1
+  partner_channel_template_ids   = [1, 2]
   responsible_group_id           = 1
   responsible_user_id            = 1
   show_partner_channel_home_page = false

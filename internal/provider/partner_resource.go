@@ -19,6 +19,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier"
 
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 
@@ -54,6 +55,7 @@ type partnerResourceModel struct {
 	WorkspaceId                types.Int64   `tfsdk:"workspace_id"`
 	Notes                      types.String  `tfsdk:"notes"`
 	PartnerChannelTemplateId   types.Int64   `tfsdk:"partner_channel_template_id"`
+	PartnerChannelTemplateIds  types.List    `tfsdk:"partner_channel_template_ids"`
 	PartnershipRole            types.String  `tfsdk:"partnership_role"`
 	ResponsibleGroupId         types.Int64   `tfsdk:"responsible_group_id"`
 	ResponsibleUserId          types.Int64   `tfsdk:"responsible_user_id"`
@@ -174,11 +176,20 @@ func (r *partnerResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 				},
 			},
 			"partner_channel_template_id": schema.Int64Attribute{
-				Description: "ID of the Partner Channel Template assigned to this Partner.",
+				Description: "First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.",
 				Computed:    true,
 				Optional:    true,
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
+				},
+			},
+			"partner_channel_template_ids": schema.ListAttribute{
+				Description: "IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.",
+				Computed:    true,
+				Optional:    true,
+				ElementType: types.Int64Type,
+				PlanModifiers: []planmodifier.List{
+					listplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"partnership_role": schema.StringAttribute{
@@ -283,6 +294,10 @@ func (r *partnerResource) Create(ctx context.Context, req resource.CreateRequest
 	}
 	paramsPartnerCreate.Notes = plan.Notes.ValueString()
 	paramsPartnerCreate.PartnerChannelTemplateId = plan.PartnerChannelTemplateId.ValueInt64()
+	if !plan.PartnerChannelTemplateIds.IsNull() && !plan.PartnerChannelTemplateIds.IsUnknown() {
+		diags = plan.PartnerChannelTemplateIds.ElementsAs(ctx, &paramsPartnerCreate.PartnerChannelTemplateIds, false)
+		resp.Diagnostics.Append(diags...)
+	}
 	paramsPartnerCreate.ResponsibleGroupId = plan.ResponsibleGroupId.ValueInt64()
 	paramsPartnerCreate.ResponsibleUserId = plan.ResponsibleUserId.ValueInt64()
 	if !plan.ShowPartnerChannelHomePage.IsNull() && !plan.ShowPartnerChannelHomePage.IsUnknown() {
@@ -396,6 +411,12 @@ func (r *partnerResource) Update(ctx context.Context, req resource.UpdateRequest
 	if !config.PartnerChannelTemplateId.IsNull() && !config.PartnerChannelTemplateId.IsUnknown() {
 		paramsPartnerUpdate["partner_channel_template_id"] = config.PartnerChannelTemplateId.ValueInt64()
 	}
+	if !config.PartnerChannelTemplateIds.IsNull() && !config.PartnerChannelTemplateIds.IsUnknown() {
+		var updatePartnerChannelTemplateIds []int64
+		diags = config.PartnerChannelTemplateIds.ElementsAs(ctx, &updatePartnerChannelTemplateIds, false)
+		resp.Diagnostics.Append(diags...)
+		paramsPartnerUpdate["partner_channel_template_ids"] = updatePartnerChannelTemplateIds
+	}
 	if !config.ResponsibleGroupId.IsNull() && !config.ResponsibleGroupId.IsUnknown() {
 		paramsPartnerUpdate["responsible_group_id"] = config.ResponsibleGroupId.ValueInt64()
 	}
@@ -503,6 +524,8 @@ func (r *partnerResource) populateResourceModel(ctx context.Context, partner fil
 	state.PartnerAdminIds, propDiags = types.ListValueFrom(ctx, types.Int64Type, partner.PartnerAdminIds)
 	diags.Append(propDiags...)
 	state.PartnerChannelTemplateId = types.Int64Value(partner.PartnerChannelTemplateId)
+	state.PartnerChannelTemplateIds, propDiags = types.ListValueFrom(ctx, types.Int64Type, partner.PartnerChannelTemplateIds)
+	diags.Append(propDiags...)
 	state.PartnershipRole = types.StringValue(partner.PartnershipRole)
 	state.ResponsibleGroupId = types.Int64Value(partner.ResponsibleGroupId)
 	state.ResponsibleUserId = types.Int64Value(partner.ResponsibleUserId)

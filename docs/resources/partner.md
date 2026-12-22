@@ -23,6 +23,7 @@ resource "files_partner" "example_partner" {
   cc_emails_to_responsible_party = false
   notes                          = "This is a note about the partner."
   partner_channel_template_id    = 1
+  partner_channel_template_ids   = [1, 2]
   responsible_group_id           = 1
   responsible_user_id            = 1
   show_partner_channel_home_page = false
@@ -51,7 +52,8 @@ resource "files_partner" "example_partner" {
 - `allowed_ips` (String) A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
 - `cc_emails_to_responsible_party` (Boolean) When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
 - `notes` (String) Notes about this Partner.
-- `partner_channel_template_id` (Number) ID of the Partner Channel Template assigned to this Partner.
+- `partner_channel_template_id` (Number) First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+- `partner_channel_template_ids` (List of Number) IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
 - `partnership_role` (String) This site's role for this Partner in Connected Sites relationships. `host` is a Partner this site configured. `guest` is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. `host_and_guest` is a configured Partner that is also the guest side of a connection. Promote a `guest` Partner by setting this to `host_and_guest` together with a `root_folder`.
 - `responsible_group_id` (Number) ID of the Group responsible for this Partner.
 - `responsible_user_id` (Number) ID of the User responsible for this Partner.
