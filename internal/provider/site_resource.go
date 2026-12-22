@@ -1395,7 +1395,7 @@ func (r *siteResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 				},
 			},
 			"smtp_address": schema.StringAttribute{
-				Description: "SMTP server hostname or IP",
+				Description: "SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.",
 				Computed:    true,
 				Optional:    true,
 				PlanModifiers: []planmodifier.String{

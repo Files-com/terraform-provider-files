@@ -225,7 +225,7 @@ Site settings and root folder behaviors that a settings policy manages on applic
 - `login_help_text` (string, optional) Login help text
 - `use_dedicated_ips_for_smtp` (boolean, optional) If using custom SMTP, should we use dedicated IPs to deliver emails?
 - `email_footer_custom_text` (string, optional) Custom footer text for system-generated emails (as Markdown). Supports standard strftime date/time patterns like %Y (4-digit year), %m (month), %d (day).
-- `smtp_address` (string, optional) SMTP server hostname or IP
+- `smtp_address` (string, optional) SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.
 - `smtp_authentication` (string, optional) SMTP server authentication type
 - `smtp_from` (string, optional) From address to use when mailing through custom SMTP
 - `smtp_username` (string, optional) SMTP server username

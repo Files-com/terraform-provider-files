@@ -94,7 +94,7 @@ func (r *partnerDataSource) Schema(_ context.Context, _ datasource.SchemaRequest
 				Computed:    true,
 			},
 			"allow_credential_changes": schema.BoolAttribute{
-				Description: "Allow Partner Admins to change or reset credentials for users belonging to this Partner.",
+				Description: "Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.",
 				Computed:    true,
 			},
 			"allow_providing_gpg_keys": schema.BoolAttribute{

@@ -341,7 +341,7 @@ resource "files_site" "example_site" {
 - `site_header` (String) Custom site header text for authenticated pages
 - `site_public_footer` (String) Custom site footer text for public pages
 - `site_public_header` (String) Custom site header text for public pages
-- `smtp_address` (String) SMTP server hostname or IP
+- `smtp_address` (String) SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.
 - `smtp_authentication` (String) SMTP server authentication type
 - `smtp_from` (String) From address to use when mailing through custom SMTP
 - `smtp_port` (Number) SMTP server port

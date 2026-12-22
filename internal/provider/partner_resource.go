@@ -119,7 +119,7 @@ func (r *partnerResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 				},
 			},
 			"allow_credential_changes": schema.BoolAttribute{
-				Description: "Allow Partner Admins to change or reset credentials for users belonging to this Partner.",
+				Description: "Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.",
 				Computed:    true,
 				Optional:    true,
 				PlanModifiers: []planmodifier.Bool{
