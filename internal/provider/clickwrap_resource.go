@@ -45,6 +45,7 @@ type clickwrapResourceModel struct {
 	UseWithBundles types.String `tfsdk:"use_with_bundles"`
 	UseWithInboxes types.String `tfsdk:"use_with_inboxes"`
 	Id             types.Int64  `tfsdk:"id"`
+	InUse          types.Bool   `tfsdk:"in_use"`
 }
 
 func (r *clickwrapResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
@@ -83,7 +84,7 @@ func (r *clickwrapResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 				},
 			},
 			"body": schema.StringAttribute{
-				Description: "Body text of Clickwrap (supports Markdown formatting).",
+				Description: "Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.",
 				Computed:    true,
 				Optional:    true,
 				PlanModifiers: []planmodifier.String{
@@ -129,6 +130,10 @@ func (r *clickwrapResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
 				},
+			},
+			"in_use": schema.BoolAttribute{
+				Description: "Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?",
+				Computed:    true,
 			},
 		},
 	}
@@ -320,6 +325,7 @@ func (r *clickwrapResource) populateResourceModel(ctx context.Context, clickwrap
 	state.UseWithUsers = types.StringValue(clickwrap.UseWithUsers)
 	state.UseWithBundles = types.StringValue(clickwrap.UseWithBundles)
 	state.UseWithInboxes = types.StringValue(clickwrap.UseWithInboxes)
+	state.InUse = types.BoolPointerValue(clickwrap.InUse)
 
 	return
 }

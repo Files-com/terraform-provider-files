@@ -36,7 +36,7 @@ resource "files_clickwrap" "example_clickwrap" {
 
 ### Optional
 
-- `body` (String) Body text of Clickwrap (supports Markdown formatting).
+- `body` (String) Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
 - `name` (String) Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
 - `use_with_bundles` (String) Use this Clickwrap for Bundles?
 - `use_with_inboxes` (String) Use this Clickwrap for Inboxes?
@@ -45,6 +45,7 @@ resource "files_clickwrap" "example_clickwrap" {
 ### Read-Only
 
 - `id` (Number) Clickwrap ID
+- `in_use` (Boolean) Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
 
 ## Import
 
