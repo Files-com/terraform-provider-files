@@ -1528,6 +1528,7 @@ Optional:
 - `ignore_locked_folders` (Boolean)
 - `on_error` (Attributes List) Error handlers. Each item selects an error pattern and whether to continue or propagate it. (see [below for nested schema](#nestedatt--definition--nodes--move_file--config--on_error))
 - `overwrite_files` (Boolean)
+- `rename_on_conflict` (Boolean)
 
 <a id="nestedatt--definition--nodes--move_file--config--on_error"></a>
 ### Nested Schema for `definition.nodes.move_file.config.on_error`

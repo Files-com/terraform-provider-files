@@ -776,6 +776,9 @@ func (r *automationVersionDataSource) Schema(_ context.Context, _ datasource.Sch
 											"overwrite_files": schema.BoolAttribute{
 												Computed: true,
 											},
+											"rename_on_conflict": schema.BoolAttribute{
+												Computed: true,
+											},
 											"flatten_destination_structure": schema.BoolAttribute{
 												Computed: true,
 											},

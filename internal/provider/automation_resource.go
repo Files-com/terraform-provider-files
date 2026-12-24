@@ -889,6 +889,9 @@ func (r *automationResource) resourceSchema() schema.Schema {
 											"overwrite_files": schema.BoolAttribute{
 												Optional: true,
 											},
+											"rename_on_conflict": schema.BoolAttribute{
+												Optional: true,
+											},
 											"flatten_destination_structure": schema.BoolAttribute{
 												Optional: true,
 											},
