@@ -100,35 +100,35 @@ func (r *fileDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, r
 				Required:    true,
 			},
 			"created_by_id": schema.Int64Attribute{
-				Description: "User ID of the User who created the file/folder",
+				Description: "User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"created_by_api_key_id": schema.Int64Attribute{
-				Description: "ID of the API key that created the file/folder",
+				Description: "ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"created_by_as2_incoming_message_id": schema.Int64Attribute{
-				Description: "ID of the AS2 Incoming Message that created the file/folder",
+				Description: "ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"created_by_automation_id": schema.Int64Attribute{
-				Description: "ID of the Automation that created the file/folder",
+				Description: "ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"created_by_bundle_registration_id": schema.Int64Attribute{
-				Description: "ID of the Bundle Registration that created the file/folder",
+				Description: "ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"created_by_inbox_id": schema.Int64Attribute{
-				Description: "ID of the Inbox that created the file/folder",
+				Description: "ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"created_by_remote_server_id": schema.Int64Attribute{
-				Description: "ID of the Remote Server that created the file/folder",
+				Description: "ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"created_by_sync_id": schema.Int64Attribute{
-				Description: "ID of the Sync that created the file/folder",
+				Description: "ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"custom_metadata": schema.DynamicAttribute{
@@ -152,27 +152,27 @@ func (r *fileDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, r
 				Computed:    true,
 			},
 			"last_modified_by_id": schema.Int64Attribute{
-				Description: "User ID of the User who last modified the file/folder",
+				Description: "User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"last_modified_by_api_key_id": schema.Int64Attribute{
-				Description: "ID of the API key that last modified the file/folder",
+				Description: "ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"last_modified_by_automation_id": schema.Int64Attribute{
-				Description: "ID of the Automation that last modified the file/folder",
+				Description: "ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"last_modified_by_bundle_registration_id": schema.Int64Attribute{
-				Description: "ID of the Bundle Registration that last modified the file/folder",
+				Description: "ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"last_modified_by_remote_server_id": schema.Int64Attribute{
-				Description: "ID of the Remote Server that last modified the file/folder",
+				Description: "ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"last_modified_by_sync_id": schema.Int64Attribute{
-				Description: "ID of the Sync that last modified the file/folder",
+				Description: "ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.",
 				Computed:    true,
 			},
 			"mtime": schema.StringAttribute{

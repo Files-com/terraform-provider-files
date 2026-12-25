@@ -29,25 +29,25 @@ data "files_folder" "example_folder" {
 
 - `crc32` (String) File CRC32 checksum. This is sometimes delayed, so if you get a blank response, wait and try again.
 - `created_at` (String) File created date/time
-- `created_by_api_key_id` (Number) ID of the API key that created the file/folder
-- `created_by_as2_incoming_message_id` (Number) ID of the AS2 Incoming Message that created the file/folder
-- `created_by_automation_id` (Number) ID of the Automation that created the file/folder
-- `created_by_bundle_registration_id` (Number) ID of the Bundle Registration that created the file/folder
-- `created_by_id` (Number) User ID of the User who created the file/folder
-- `created_by_inbox_id` (Number) ID of the Inbox that created the file/folder
-- `created_by_remote_server_id` (Number) ID of the Remote Server that created the file/folder
-- `created_by_sync_id` (Number) ID of the Sync that created the file/folder
+- `created_by_api_key_id` (Number) ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `created_by_as2_incoming_message_id` (Number) ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `created_by_automation_id` (Number) ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `created_by_bundle_registration_id` (Number) ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `created_by_id` (Number) User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `created_by_inbox_id` (Number) ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `created_by_remote_server_id` (Number) ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `created_by_sync_id` (Number) ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 - `custom_metadata` (Dynamic) Custom metadata map of keys and values. Limited to 32 keys, 256 characters per key and 1024 characters per value.
 - `direct_connection_info` (String) Optional direct connection information for direct Agent transfer attempts
 - `display_name` (String) File/Folder display name
 - `download_uri` (String) Link to download file. Provided only in response to a download request.
 - `is_locked` (Boolean) Is this folder locked and unable to be modified?
-- `last_modified_by_api_key_id` (Number) ID of the API key that last modified the file/folder
-- `last_modified_by_automation_id` (Number) ID of the Automation that last modified the file/folder
-- `last_modified_by_bundle_registration_id` (Number) ID of the Bundle Registration that last modified the file/folder
-- `last_modified_by_id` (Number) User ID of the User who last modified the file/folder
-- `last_modified_by_remote_server_id` (Number) ID of the Remote Server that last modified the file/folder
-- `last_modified_by_sync_id` (Number) ID of the Sync that last modified the file/folder
+- `last_modified_by_api_key_id` (Number) ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `last_modified_by_automation_id` (Number) ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `last_modified_by_bundle_registration_id` (Number) ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `last_modified_by_id` (Number) User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `last_modified_by_remote_server_id` (Number) ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+- `last_modified_by_sync_id` (Number) ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 - `md5` (String) File MD5 checksum. This is sometimes delayed, so if you get a blank response, wait and try again.
 - `mime_type` (String) MIME Type.  This is determined by the filename extension and is not stored separately internally.
 - `mtime` (String) File last modified date/time, according to the server.  This is the timestamp of the last Files.com operation of the file, regardless of what modified timestamp was sent.
