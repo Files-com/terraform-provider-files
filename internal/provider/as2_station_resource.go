@@ -56,7 +56,6 @@ type as2StationResourceModel struct {
 	PublicCertificateSerial    types.String `tfsdk:"public_certificate_serial"`
 	PublicCertificateNotBefore types.String `tfsdk:"public_certificate_not_before"`
 	PublicCertificateNotAfter  types.String `tfsdk:"public_certificate_not_after"`
-	PrivateKeyPasswordMd5      types.String `tfsdk:"private_key_password_md5"`
 }
 
 func (r *as2StationResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
@@ -176,10 +175,6 @@ func (r *as2StationResource) resourceSchema() schema.Schema {
 			},
 			"public_certificate_not_after": schema.StringAttribute{
 				Description: "Not after value of public certificate used for message security.",
-				Computed:    true,
-			},
-			"private_key_password_md5": schema.StringAttribute{
-				Description: "MD5 hash of private key password used for message security.",
 				Computed:    true,
 			},
 		},
@@ -386,7 +381,6 @@ func (r *as2StationResource) populateResourceModel(ctx context.Context, as2Stati
 	state.PublicCertificateSerial = types.StringValue(as2Station.PublicCertificateSerial)
 	state.PublicCertificateNotBefore = types.StringValue(as2Station.PublicCertificateNotBefore)
 	state.PublicCertificateNotAfter = types.StringValue(as2Station.PublicCertificateNotAfter)
-	state.PrivateKeyPasswordMd5 = types.StringValue(as2Station.PrivateKeyPasswordMd5)
 
 	return
 }

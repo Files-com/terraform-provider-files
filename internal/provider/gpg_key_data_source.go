@@ -30,20 +30,19 @@ type gpgKeyDataSource struct {
 }
 
 type gpgKeyDataSourceModel struct {
-	Id                    types.Int64  `tfsdk:"id"`
-	WorkspaceId           types.Int64  `tfsdk:"workspace_id"`
-	ExpiresAt             types.String `tfsdk:"expires_at"`
-	Name                  types.String `tfsdk:"name"`
-	PartnerId             types.Int64  `tfsdk:"partner_id"`
-	PartnerName           types.String `tfsdk:"partner_name"`
-	UserId                types.Int64  `tfsdk:"user_id"`
-	Status                types.String `tfsdk:"status"`
-	StatusMessage         types.String `tfsdk:"status_message"`
-	PublicKeyMd5          types.String `tfsdk:"public_key_md5"`
-	PrivateKeyMd5         types.String `tfsdk:"private_key_md5"`
-	GeneratedPublicKey    types.String `tfsdk:"generated_public_key"`
-	GeneratedPrivateKey   types.String `tfsdk:"generated_private_key"`
-	PrivateKeyPasswordMd5 types.String `tfsdk:"private_key_password_md5"`
+	Id                  types.Int64  `tfsdk:"id"`
+	WorkspaceId         types.Int64  `tfsdk:"workspace_id"`
+	ExpiresAt           types.String `tfsdk:"expires_at"`
+	Name                types.String `tfsdk:"name"`
+	PartnerId           types.Int64  `tfsdk:"partner_id"`
+	PartnerName         types.String `tfsdk:"partner_name"`
+	UserId              types.Int64  `tfsdk:"user_id"`
+	Status              types.String `tfsdk:"status"`
+	StatusMessage       types.String `tfsdk:"status_message"`
+	PublicKeyMd5        types.String `tfsdk:"public_key_md5"`
+	PrivateKeyMd5       types.String `tfsdk:"private_key_md5"`
+	GeneratedPublicKey  types.String `tfsdk:"generated_public_key"`
+	GeneratedPrivateKey types.String `tfsdk:"generated_private_key"`
 }
 
 func (r *gpgKeyDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
@@ -126,10 +125,6 @@ func (r *gpgKeyDataSource) Schema(_ context.Context, _ datasource.SchemaRequest,
 				Computed:    true,
 				Sensitive:   true,
 			},
-			"private_key_password_md5": schema.StringAttribute{
-				Description: "GPG private key password. Only required for password protected keys.",
-				Computed:    true,
-			},
 		},
 	}
 }
@@ -183,7 +178,6 @@ func (r *gpgKeyDataSource) populateDataSourceModel(ctx context.Context, gpgKey f
 	state.PrivateKeyMd5 = types.StringValue(gpgKey.PrivateKeyMd5)
 	state.GeneratedPublicKey = types.StringValue(gpgKey.GeneratedPublicKey)
 	state.GeneratedPrivateKey = types.StringValue(gpgKey.GeneratedPrivateKey)
-	state.PrivateKeyPasswordMd5 = types.StringValue(gpgKey.PrivateKeyPasswordMd5)
 
 	return
 }

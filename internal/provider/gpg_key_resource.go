@@ -44,28 +44,27 @@ type gpgKeyResource struct {
 }
 
 type gpgKeyResourceModel struct {
-	Name                  types.String `tfsdk:"name"`
-	WorkspaceId           types.Int64  `tfsdk:"workspace_id"`
-	PartnerId             types.Int64  `tfsdk:"partner_id"`
-	UserId                types.Int64  `tfsdk:"user_id"`
-	PublicKey             types.String `tfsdk:"public_key"`
-	PrivateKey            types.String `tfsdk:"private_key"`
-	PrivateKeyPassword    types.String `tfsdk:"private_key_password"`
-	GenerateExpiresAt     types.String `tfsdk:"generate_expires_at"`
-	GenerateKeypair       types.Bool   `tfsdk:"generate_keypair"`
-	GenerateFullName      types.String `tfsdk:"generate_full_name"`
-	GenerateEmail         types.String `tfsdk:"generate_email"`
-	GenerateKeyType       types.String `tfsdk:"generate_key_type"`
-	Id                    types.Int64  `tfsdk:"id"`
-	ExpiresAt             types.String `tfsdk:"expires_at"`
-	PartnerName           types.String `tfsdk:"partner_name"`
-	Status                types.String `tfsdk:"status"`
-	StatusMessage         types.String `tfsdk:"status_message"`
-	PublicKeyMd5          types.String `tfsdk:"public_key_md5"`
-	PrivateKeyMd5         types.String `tfsdk:"private_key_md5"`
-	GeneratedPublicKey    types.String `tfsdk:"generated_public_key"`
-	GeneratedPrivateKey   types.String `tfsdk:"generated_private_key"`
-	PrivateKeyPasswordMd5 types.String `tfsdk:"private_key_password_md5"`
+	Name                types.String `tfsdk:"name"`
+	WorkspaceId         types.Int64  `tfsdk:"workspace_id"`
+	PartnerId           types.Int64  `tfsdk:"partner_id"`
+	UserId              types.Int64  `tfsdk:"user_id"`
+	PublicKey           types.String `tfsdk:"public_key"`
+	PrivateKey          types.String `tfsdk:"private_key"`
+	PrivateKeyPassword  types.String `tfsdk:"private_key_password"`
+	GenerateExpiresAt   types.String `tfsdk:"generate_expires_at"`
+	GenerateKeypair     types.Bool   `tfsdk:"generate_keypair"`
+	GenerateFullName    types.String `tfsdk:"generate_full_name"`
+	GenerateEmail       types.String `tfsdk:"generate_email"`
+	GenerateKeyType     types.String `tfsdk:"generate_key_type"`
+	Id                  types.Int64  `tfsdk:"id"`
+	ExpiresAt           types.String `tfsdk:"expires_at"`
+	PartnerName         types.String `tfsdk:"partner_name"`
+	Status              types.String `tfsdk:"status"`
+	StatusMessage       types.String `tfsdk:"status_message"`
+	PublicKeyMd5        types.String `tfsdk:"public_key_md5"`
+	PrivateKeyMd5       types.String `tfsdk:"private_key_md5"`
+	GeneratedPublicKey  types.String `tfsdk:"generated_public_key"`
+	GeneratedPrivateKey types.String `tfsdk:"generated_private_key"`
 }
 
 func (r *gpgKeyResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
@@ -229,10 +228,6 @@ func (r *gpgKeyResource) resourceSchema() schema.Schema {
 				Description: "GPG private key.",
 				Computed:    true,
 				Sensitive:   true,
-			},
-			"private_key_password_md5": schema.StringAttribute{
-				Description: "GPG private key password. Only required for password protected keys.",
-				Computed:    true,
 			},
 		},
 		Version: 1,
@@ -461,7 +456,6 @@ func (r *gpgKeyResource) populateResourceModel(ctx context.Context, gpgKey files
 	state.PrivateKeyMd5 = types.StringValue(gpgKey.PrivateKeyMd5)
 	state.GeneratedPublicKey = types.StringValue(gpgKey.GeneratedPublicKey)
 	state.GeneratedPrivateKey = types.StringValue(gpgKey.GeneratedPrivateKey)
-	state.PrivateKeyPasswordMd5 = types.StringValue(gpgKey.PrivateKeyPasswordMd5)
 
 	return
 }

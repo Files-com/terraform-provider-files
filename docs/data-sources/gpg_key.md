@@ -40,7 +40,6 @@ data "files_gpg_key" "example_gpg_key" {
 - `partner_id` (Number) Partner ID who owns this GPG Key, if applicable.
 - `partner_name` (String) Name of the Partner who owns this GPG Key, if applicable.
 - `private_key_md5` (String) MD5 hash of the GPG private key.
-- `private_key_password_md5` (String) GPG private key password. Only required for password protected keys.
 - `public_key_md5` (String) MD5 hash of the GPG public key
 - `status` (String) Key generation status. Only returned for generated keys.
 - `status_message` (String) Key generation error message. Only returned for generated keys.
