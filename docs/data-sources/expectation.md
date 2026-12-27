@@ -180,7 +180,7 @@ Versioned success criteria definition for the expectation. Criteria v2 supports 
 
 - `count` (object, optional) Number of matched files. exact cannot be combined with min or max. min must not exceed max.
 - `extensions` (list of strings, optional) Allowed file extensions.
-- `filename_regex` (string, optional) Regular expression matched against each file's basename. Uses Ruby regular expression syntax.
+- `filename_regex` (string, optional) Regular expression matched against each file's basename. Uses Ruby regular expression syntax. A basename containing a carriage return or line feed never matches.
 - `total_bytes` (object, optional) Combined size of matched files, in bytes. exact cannot be combined with min or max. min must not exceed max.
 - `forbidden_files` (list of strings, optional) Basename glob patterns for files that must not be present.
 - `required_files` (map of objects, optional) Rules for specific file names or basename glob patterns. Literal names default to count.exact = 1 when count is omitted. Glob patterns have no default count. Overlapping globs are rejected.
@@ -202,7 +202,7 @@ Versioned success criteria definition for the expectation. Criteria v2 supports 
 
 - `count` (object, optional) Number of files matching this entry. exact cannot be combined with min or max. min must not exceed max.
 - `extensions` (list of strings, optional) Allowed extensions for files matching this entry.
-- `filename_regex` (string, optional) Regular expression matched against each matching file's basename. Uses Ruby regular expression syntax.
+- `filename_regex` (string, optional) Regular expression matched against each matching file's basename. Uses Ruby regular expression syntax. A basename containing a carriage return or line feed never matches.
 - `size_bytes` (object, optional) Size of each matching file, in bytes. exact cannot be combined with min or max. min must not exceed max.
 
 ##### `criteria.required_files[key].count`
