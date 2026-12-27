@@ -40,10 +40,10 @@ data "files_sso_strategy" "example_sso_strategy" {
 - `label` (String) Custom label for the SSO provider on the login page.
 - `ldap_base_dn` (String) Base DN for looking up users in LDAP server
 - `ldap_domain` (String) Domain name that will be appended to LDAP usernames
-- `ldap_host` (String) LDAP host
-- `ldap_host_2` (String) LDAP backup host
-- `ldap_host_3` (String) LDAP backup host
-- `ldap_port` (Number) LDAP port
+- `ldap_host` (String) LDAP host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
+- `ldap_host_2` (String) LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
+- `ldap_host_3` (String) LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
+- `ldap_port` (Number) LDAP port. Changing this clears the saved LDAP password unless ldap_password is provided with the change.
 - `ldap_provisioning_enabled` (Boolean) Use LDAP server settings for scheduled provisioning while using this SSO provider for authentication?
 - `ldap_secure` (Boolean) Use secure LDAP?
 - `ldap_server_certificate` (String) How to validate the LDAP server certificate. `require_match` validates the certificate chain and hostname; `allow_any` disables certificate validation.

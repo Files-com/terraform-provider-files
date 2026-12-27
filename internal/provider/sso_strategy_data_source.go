@@ -287,19 +287,19 @@ func (r *ssoStrategyDataSource) Schema(_ context.Context, _ datasource.SchemaReq
 				Computed:    true,
 			},
 			"ldap_host": schema.StringAttribute{
-				Description: "LDAP host",
+				Description: "LDAP host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.",
 				Computed:    true,
 			},
 			"ldap_host_2": schema.StringAttribute{
-				Description: "LDAP backup host",
+				Description: "LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.",
 				Computed:    true,
 			},
 			"ldap_host_3": schema.StringAttribute{
-				Description: "LDAP backup host",
+				Description: "LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.",
 				Computed:    true,
 			},
 			"ldap_port": schema.Int64Attribute{
-				Description: "LDAP port",
+				Description: "LDAP port. Changing this clears the saved LDAP password unless ldap_password is provided with the change.",
 				Computed:    true,
 			},
 			"ldap_provisioning_enabled": schema.BoolAttribute{

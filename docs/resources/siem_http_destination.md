@@ -71,7 +71,7 @@ resource "files_siem_http_destination" "example_siem_http_destination" {
 - `azure_stream_name` (String) Applicable only for destination type: azure. Name of the stream in the DCR that represents the destination table.
 - `crowdstrike_token` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Applicable only for destination type: crowdstrike. Authentication token provided by Crowdstrike.
 - `datadog_api_key` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Applicable only for destination type: datadog. API key provided by Datadog.
-- `destination_url` (String) Destination Url
+- `destination_url` (String) Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 - `email_send_enabled` (Boolean) Whether or not sending is enabled for email logs.
 - `exavault_api_request_send_enabled` (Boolean) Whether or not sending is enabled for exavault_api_request logs.
 - `file_destination_path` (String) Applicable only for destination type: file. Destination folder path on Files.com.

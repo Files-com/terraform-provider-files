@@ -155,7 +155,7 @@ func (r *siemHttpDestinationResource) resourceSchema() schema.Schema {
 				},
 			},
 			"destination_url": schema.StringAttribute{
-				Description: "Destination Url",
+				Description: "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.",
 				Computed:    true,
 				Optional:    true,
 				PlanModifiers: []planmodifier.String{

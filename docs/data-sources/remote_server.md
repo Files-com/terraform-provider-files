@@ -143,7 +143,7 @@ data "files_remote_server" "example_remote_server" {
 - `pinned_region` (String) If set, all communications with this remote server are made through the provided region.
 - `port` (Number) Port for remote server. For Agent Remote Servers, the Agent reports its downstream proxy port at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
 - `remote_home_path` (String) Initial home folder on remote server
-- `remote_server_credential_id` (Number) ID of Remote Server Credential, if applicable.
+- `remote_server_credential_id` (Number) ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 - `s3_assume_role_arn` (String) AWS IAM Role ARN for AssumeRole authentication.
 - `s3_assume_role_duration_seconds` (Number) Session duration in seconds for AssumeRole authentication (900-43200).
 - `s3_assume_role_external_id` (String) External ID for AssumeRole authentication.

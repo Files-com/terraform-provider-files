@@ -126,7 +126,7 @@ func (r *siemHttpDestinationDataSource) Schema(_ context.Context, _ datasource.S
 				Computed:    true,
 			},
 			"destination_url": schema.StringAttribute{
-				Description: "Destination Url",
+				Description: "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.",
 				Computed:    true,
 			},
 			"file_destination_path": schema.StringAttribute{

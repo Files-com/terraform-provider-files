@@ -256,7 +256,7 @@ func (r *remoteServerResource) resourceSchema() schema.Schema {
 				},
 			},
 			"remote_server_credential_id": schema.Int64Attribute{
-				Description: "ID of Remote Server Credential, if applicable.",
+				Description: "ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.",
 				Computed:    true,
 				Optional:    true,
 				PlanModifiers: []planmodifier.Int64{

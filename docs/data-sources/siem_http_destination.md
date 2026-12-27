@@ -47,7 +47,7 @@ data "files_siem_http_destination" "example_siem_http_destination" {
 - `crowdstrike_token_masked` (String) Applicable only for destination type: crowdstrike. Authentication token provided by Crowdstrike.
 - `datadog_api_key_masked` (String) Applicable only for destination type: datadog. API key provided by Datadog.
 - `destination_type` (String) Destination Type
-- `destination_url` (String) Destination Url
+- `destination_url` (String) Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 - `email_entries_sent` (Number) Number of log entries sent for the lifetime of this destination.
 - `email_send_enabled` (Boolean) Whether or not sending is enabled for email logs.
 - `exavault_api_request_entries_sent` (Number) Number of log entries sent for the lifetime of this destination.

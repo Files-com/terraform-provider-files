@@ -209,7 +209,7 @@ resource "files_remote_server" "example_remote_server" {
 - `port` (Number) Port for remote server. For Agent Remote Servers, the Agent reports its downstream proxy port at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
 - `private_key` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Private key, if needed.
 - `private_key_passphrase` (String, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Passphrase for private key if needed.
-- `remote_server_credential_id` (Number) ID of Remote Server Credential, if applicable.
+- `remote_server_credential_id` (Number) ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 - `reset_authentication` (Boolean, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Reset authenticated account?
 - `s3_assume_role_arn` (String) AWS IAM Role ARN for AssumeRole authentication.
 - `s3_assume_role_duration_seconds` (Number) Session duration in seconds for AssumeRole authentication (900-43200).
