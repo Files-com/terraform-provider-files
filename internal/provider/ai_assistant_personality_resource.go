@@ -90,6 +90,7 @@ func (r *aiAssistantPersonalityResource) Schema(_ context.Context, _ resource.Sc
 				Optional:    true,
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
+					int64planmodifier.RequiresReplace(),
 				},
 			},
 			"use_by_default": schema.BoolAttribute{
@@ -239,9 +240,6 @@ func (r *aiAssistantPersonalityResource) Update(ctx context.Context, req resourc
 	}
 	if !config.UseByDefault.IsNull() && !config.UseByDefault.IsUnknown() {
 		paramsAiAssistantPersonalityUpdate["use_by_default"] = config.UseByDefault.ValueBool()
-	}
-	if !config.WorkspaceId.IsNull() && !config.WorkspaceId.IsUnknown() {
-		paramsAiAssistantPersonalityUpdate["workspace_id"] = config.WorkspaceId.ValueInt64()
 	}
 
 	if resp.Diagnostics.HasError() {

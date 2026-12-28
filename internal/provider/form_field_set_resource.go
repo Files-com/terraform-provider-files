@@ -152,6 +152,9 @@ func (r *formFieldSetResource) resourceSchema() schema.Schema {
 				Description: "Workspace ID",
 				Optional:    true,
 				WriteOnly:   true,
+				PlanModifiers: []planmodifier.Int64{
+					int64planmodifier.RequiresReplace(),
+				},
 			},
 			"id": schema.Int64Attribute{
 				Description: "Form field set id",
@@ -194,7 +197,6 @@ func (r *formFieldSetResource) Create(ctx context.Context, req resource.CreateRe
 	if !plan.RequireCompleteMetadataCapture.IsNull() && !plan.RequireCompleteMetadataCapture.IsUnknown() {
 		paramsFormFieldSetCreate.RequireCompleteMetadataCapture = plan.RequireCompleteMetadataCapture.ValueBoolPointer()
 	}
-	paramsFormFieldSetCreate.WorkspaceId = config.WorkspaceId.ValueInt64()
 	if !plan.SkipEmail.IsNull() && !plan.SkipEmail.IsUnknown() {
 		paramsFormFieldSetCreate.SkipEmail = plan.SkipEmail.ValueBoolPointer()
 	}
@@ -208,6 +210,7 @@ func (r *formFieldSetResource) Create(ctx context.Context, req resource.CreateRe
 	resp.Diagnostics.Append(diags...)
 	paramsFormFieldSetCreate.FormFields, diags = lib.JSONToStringMapSlice(path.Root("form_fields"), createFormFields)
 	resp.Diagnostics.Append(diags...)
+	paramsFormFieldSetCreate.WorkspaceId = config.WorkspaceId.ValueInt64()
 
 	if resp.Diagnostics.HasError() {
 		return
@@ -298,9 +301,6 @@ func (r *formFieldSetResource) Update(ctx context.Context, req resource.UpdateRe
 	}
 	if !config.RequireCompleteMetadataCapture.IsNull() && !config.RequireCompleteMetadataCapture.IsUnknown() {
 		paramsFormFieldSetUpdate["require_complete_metadata_capture"] = config.RequireCompleteMetadataCapture.ValueBool()
-	}
-	if !config.WorkspaceId.IsNull() && !config.WorkspaceId.IsUnknown() {
-		paramsFormFieldSetUpdate["workspace_id"] = config.WorkspaceId.ValueInt64()
 	}
 	if !config.SkipEmail.IsNull() && !config.SkipEmail.IsUnknown() {
 		paramsFormFieldSetUpdate["skip_email"] = config.SkipEmail.ValueBool()

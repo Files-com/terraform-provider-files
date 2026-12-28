@@ -91,6 +91,7 @@ func (r *integrationCentricProfileResource) Schema(_ context.Context, _ resource
 				Optional:    true,
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
+					int64planmodifier.RequiresReplace(),
 				},
 			},
 			"use_for_all_users": schema.BoolAttribute{
@@ -221,9 +222,6 @@ func (r *integrationCentricProfileResource) Update(ctx context.Context, req reso
 	}
 	if !config.Name.IsNull() && !config.Name.IsUnknown() {
 		paramsIntegrationCentricProfileUpdate["name"] = config.Name.ValueString()
-	}
-	if !config.WorkspaceId.IsNull() && !config.WorkspaceId.IsUnknown() {
-		paramsIntegrationCentricProfileUpdate["workspace_id"] = config.WorkspaceId.ValueInt64()
 	}
 	if !config.ExpectedRemoteServers.IsNull() && !config.ExpectedRemoteServers.IsUnknown() {
 		updateExpectedRemoteServers, diags := lib.JSONValueToAPI(ctx, path.Root("expected_remote_servers"), config.ExpectedRemoteServers)

@@ -92,6 +92,7 @@ func (r *desktopConfigurationProfileResource) Schema(_ context.Context, _ resour
 				Optional:    true,
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
+					int64planmodifier.RequiresReplace(),
 				},
 			},
 			"use_for_all_users": schema.BoolAttribute{
@@ -232,9 +233,6 @@ func (r *desktopConfigurationProfileResource) Update(ctx context.Context, req re
 	}
 	if !config.Name.IsNull() && !config.Name.IsUnknown() {
 		paramsDesktopConfigurationProfileUpdate["name"] = config.Name.ValueString()
-	}
-	if !config.WorkspaceId.IsNull() && !config.WorkspaceId.IsUnknown() {
-		paramsDesktopConfigurationProfileUpdate["workspace_id"] = config.WorkspaceId.ValueInt64()
 	}
 	if !config.MountMappings.IsNull() && !config.MountMappings.IsUnknown() {
 		updateMountMappings, diags := lib.JSONValueToAPI(ctx, path.Root("mount_mappings"), config.MountMappings)

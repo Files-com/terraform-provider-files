@@ -87,6 +87,7 @@ func (r *eventChannelResource) Schema(_ context.Context, _ resource.SchemaReques
 				Optional:    true,
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
+					int64planmodifier.RequiresReplace(),
 				},
 			},
 			"description": schema.StringAttribute{
@@ -148,7 +149,6 @@ func (r *eventChannelResource) Create(ctx context.Context, req resource.CreateRe
 
 	paramsEventChannelCreate := files_sdk.EventChannelCreateParams{}
 	paramsEventChannelCreate.Name = plan.Name.ValueString()
-	paramsEventChannelCreate.WorkspaceId = plan.WorkspaceId.ValueInt64()
 	paramsEventChannelCreate.Description = plan.Description.ValueString()
 	if !plan.Enabled.IsNull() && !plan.Enabled.IsUnknown() {
 		paramsEventChannelCreate.Enabled = plan.Enabled.ValueBoolPointer()
@@ -156,6 +156,7 @@ func (r *eventChannelResource) Create(ctx context.Context, req resource.CreateRe
 	if !plan.DefaultChannel.IsNull() && !plan.DefaultChannel.IsUnknown() {
 		paramsEventChannelCreate.DefaultChannel = plan.DefaultChannel.ValueBoolPointer()
 	}
+	paramsEventChannelCreate.WorkspaceId = plan.WorkspaceId.ValueInt64()
 
 	if resp.Diagnostics.HasError() {
 		return
@@ -235,9 +236,6 @@ func (r *eventChannelResource) Update(ctx context.Context, req resource.UpdateRe
 	}
 	if !config.Name.IsNull() && !config.Name.IsUnknown() {
 		paramsEventChannelUpdate["name"] = config.Name.ValueString()
-	}
-	if !config.WorkspaceId.IsNull() && !config.WorkspaceId.IsUnknown() {
-		paramsEventChannelUpdate["workspace_id"] = config.WorkspaceId.ValueInt64()
 	}
 	if !config.Description.IsNull() && !config.Description.IsUnknown() {
 		paramsEventChannelUpdate["description"] = config.Description.ValueString()
