@@ -112,6 +112,7 @@ func (r *expectationResource) Schema(_ context.Context, _ resource.SchemaRequest
 				Optional:    true,
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
+					int64planmodifier.RequiresReplace(),
 				},
 			},
 			"name": schema.StringAttribute{
@@ -576,9 +577,6 @@ func (r *expectationResource) Update(ctx context.Context, req resource.UpdateReq
 		updateCriteria, diags := lib.JSONValueToAPI(ctx, path.Root("criteria"), config.Criteria)
 		resp.Diagnostics.Append(diags...)
 		paramsExpectationUpdate["criteria"] = updateCriteria
-	}
-	if !config.WorkspaceId.IsNull() && !config.WorkspaceId.IsUnknown() {
-		paramsExpectationUpdate["workspace_id"] = config.WorkspaceId.ValueInt64()
 	}
 
 	if resp.Diagnostics.HasError() {
